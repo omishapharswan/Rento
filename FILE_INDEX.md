@@ -7,3 +7,4 @@
 - DEVELOPMENT_LOG.md: completed and pending work
 - .gitignore: files excluded from Git
 - backend/schema.sql: PostgreSQL + PostGIS database schema (tables, enums, indexes, double-booking constraint)
+- backend/requirements.txt: Python dependencies for backend and ML
