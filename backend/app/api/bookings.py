@@ -12,6 +12,7 @@ from app.models.booking import Booking
 from app.models.shop import Shop, Vehicle
 from app.models.user import User
 from app.schemas.booking import BookingCreate, BookingDecision, BookingOut
+from app.services.kyc import is_kyc_verified
 from app.services.pricing import calculate_total
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
@@ -36,6 +37,8 @@ def create_booking(data: BookingCreate, db: Session = Depends(get_db), user: Use
     if start < datetime.now(timezone.utc):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Start time is in the past")
 
+    if not is_kyc_verified(db, user.id):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Complete KYC verification before booking")
     vehicle = db.get(Vehicle, data.vehicle_id)
     if vehicle is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vehicle not found")
@@ -112,3 +115,5 @@ def decide_booking(
     db.commit()
     db.refresh(booking)
     return booking
+
+

@@ -21,3 +21,4 @@
 - Owner shop registration and vehicle management written; not tested end-to-end until Supabase is connected
 - Reviews API with sentiment analysis written; review column types assumed to match schema.sql, verify after Supabase setup
 - Synthetic review data and sentiment model training; review form and list UI (not tested end-to-end until Supabase is connected)
+- KYC sandbox (mock provider, API, booking gate, verify page) written; kyc_verifications columns assumed, verify against schema.sql

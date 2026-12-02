@@ -79,3 +79,14 @@
 - frontend/src/components/ReviewList.tsx: shop review list with sentiment badge
 - frontend/src/app/bookings/page.tsx: updated, Review button and review modal
 - frontend/src/app/shops/[id]/page.tsx: updated, reviews section
+- backend/app/models/kyc.py: KycVerification model (status + provider reference only)
+- backend/app/services/kyc.py: KYC provider interface, mock sandbox provider, is_kyc_verified
+- backend/app/schemas/kyc.py: KYC confirm and status schemas
+- backend/app/api/kyc.py: GET /kyc/status, POST /kyc/start, POST /kyc/confirm
+- backend/app/main.py: updated, includes kyc router
+- backend/app/api/bookings.py: updated, booking requires verified KYC
+- backend/tests/test_kyc.py: mock KYC provider tests
+- frontend/src/lib/kyc.ts: KYC API client
+- frontend/src/app/kyc/page.tsx: identity verification page
+- frontend/src/components/BookingModal.tsx: updated, link to /kyc on KYC error
+- frontend/src/components/Navbar.tsx: updated, Verify ID link

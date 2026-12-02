@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { errorMessage } from "@/lib/auth";
 import { Booking, createBooking } from "@/lib/bookings";
 import { Vehicle } from "@/types";
@@ -98,6 +99,7 @@ export default function BookingModal({ vehicle, onClose, onBooked }: Props) {
           </div>
 
           {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+          {error && error.includes("KYC") && (<Link href="/kyc" className="block text-center text-sm font-semibold text-indigo-600 hover:underline">Verify your ID now</Link>)}
 
           <button
             type="submit"
@@ -111,3 +113,5 @@ export default function BookingModal({ vehicle, onClose, onBooked }: Props) {
     </div>
   );
 }
+
+
