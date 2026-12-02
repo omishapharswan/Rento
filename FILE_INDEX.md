@@ -6,3 +6,4 @@
 - FILE_INDEX.md: list of files and their purpose
 - DEVELOPMENT_LOG.md: completed and pending work
 - .gitignore: files excluded from Git
+- backend/schema.sql: PostgreSQL + PostGIS database schema (tables, enums, indexes, double-booking constraint)
