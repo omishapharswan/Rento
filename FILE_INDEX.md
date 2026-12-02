@@ -36,3 +36,9 @@
 - backend/app/services/pricing.py: rental price calculation
 - backend/app/api/bookings.py: create, list mine, list shop, cancel, accept/reject
 - backend/tests/test_pricing.py: pricing unit tests
+- frontend/src/app/globals.css: global styles and theme
+- frontend/src/app/layout.tsx: root layout with navbar and footer
+- frontend/src/components/Navbar.tsx: sticky top navigation
+- frontend/src/components/Footer.tsx: site footer
+- frontend/src/components/ShopCard.tsx: redesigned shop card
+- frontend/src/app/page.tsx: redesigned home page (hero, search, location, filters, how it works)

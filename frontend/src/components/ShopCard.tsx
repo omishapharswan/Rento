@@ -1,55 +1,83 @@
 ﻿import Link from "next/link";
-import { Shop } from "@/types";
+import { Shop, VehicleCategory } from "@/types";
+
+const categoryGradient: Record<VehicleCategory, string> = {
+  bicycle: "from-emerald-500 to-teal-600",
+  scooter: "from-sky-500 to-blue-600",
+  bike: "from-orange-500 to-rose-600",
+  car: "from-indigo-500 to-violet-600",
+  suv: "from-slate-700 to-slate-900",
+};
+
+const categoryLabel: Record<VehicleCategory, string> = {
+  bicycle: "Bicycle",
+  scooter: "Scooter",
+  bike: "Bike",
+  car: "Car",
+  suv: "SUV",
+};
 
 export default function ShopCard({ shop }: { shop: Shop }) {
-  const available = shop.vehicles.filter((v) => v.isAvailable).length;
+  const availableCount = shop.vehicles.filter((v) => v.isAvailable).length;
   const startingPrice = shop.vehicles.length ? Math.min(...shop.vehicles.map((v) => v.pricePerDay)) : 0;
+  const categories = Array.from(new Set(shop.vehicles.map((v) => v.category)));
+  const gradient = categoryGradient[categories[0] ?? "car"];
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900">{shop.name}</h2>
-          <p className="text-sm text-gray-500">
-            {shop.address}, {shop.city}
-          </p>
-        </div>
+    <Link
+      href={`/shops/${shop.id}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl"
+    >
+      <div className={`relative flex h-28 items-end bg-gradient-to-br ${gradient} p-4`}>
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/90 text-xl font-bold text-slate-900 shadow">
+          {shop.name.charAt(0)}
+        </span>
         {shop.isVerified && (
-          <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-            Verified
+          <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm">
+            &#10003; Verified
           </span>
         )}
       </div>
 
-      <div className="mt-3 flex items-center gap-4 text-sm text-gray-700">
-        <span>&#9733; {shop.rating.toFixed(1)} ({shop.reviewCount})</span>
-        {shop.distanceKm > 0 && <span>{shop.distanceKm} km away</span>}
-      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h2 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600">{shop.name}</h2>
+        <p className="mt-0.5 text-sm text-slate-500">
+          {shop.address}, {shop.city}
+        </p>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {shop.vehicles.map((v) => (
+        <div className="mt-3 flex items-center gap-3 text-sm">
+          <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
+            &#9733; {shop.rating.toFixed(1)}
+          </span>
+          <span className="text-slate-500">{shop.reviewCount} reviews</span>
+          {shop.distanceKm > 0 && <span className="text-slate-500">&middot; {shop.distanceKm} km away</span>}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <span key={c} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+              {categoryLabel[c]}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-auto flex items-end justify-between pt-5">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-slate-400">Starting from</p>
+            <p className="text-xl font-bold text-slate-900">
+              &#8377;{startingPrice}
+              <span className="text-sm font-normal text-slate-500"> /day</span>
+            </p>
+          </div>
           <span
-            key={v.id}
-            className={`rounded-md px-2 py-1 text-xs ${
-              v.isAvailable ? "bg-blue-50 text-blue-700" : "bg-gray-100 text-gray-400 line-through"
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              availableCount > 0 ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
             }`}
           >
-            {v.name}
+            {availableCount > 0 ? `${availableCount} available` : "Fully booked"}
           </span>
-        ))}
+        </div>
       </div>
-
-      <div className="mt-4 flex items-center justify-between">
-        <p className="text-sm text-gray-600">
-          From <span className="font-semibold text-gray-900">&#8377;{startingPrice}</span>/day &middot; {available} available
-        </p>
-        <Link
-          href={`/shops/${shop.id}`}
-          className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
-        >
-          View vehicles
-        </Link>
-      </div>
-    </div>
+    </Link>
   );
 }
