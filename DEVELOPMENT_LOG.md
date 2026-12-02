@@ -10,3 +10,4 @@
 - Run schema.sql on Supabase
 - Phase 6: auth, shops, vehicles, bookings APIs
 - Phase 5: frontend pages
+- Frontend home page, shop card, API client, types, mock data
