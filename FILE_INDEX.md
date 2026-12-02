@@ -50,3 +50,10 @@
 - frontend/src/app/login/page.tsx: login page
 - frontend/src/app/register/page.tsx: register page (renter or owner)
 - frontend/src/app/bookings/page.tsx: my bookings with cancel
+- backend/app/api/owner.py: GET /owner/shops (shops owned by current user)
+- backend/app/main.py: updated, includes owner router
+- frontend/src/lib/owner.ts: owner API client (my shops, shop bookings, accept/reject)
+- frontend/src/components/BookingModal.tsx: date selection, price estimate, booking request
+- frontend/src/app/shops/[id]/page.tsx: updated, Book button opens booking modal
+- frontend/src/app/owner/page.tsx: owner dashboard with stats and accept/reject
+- frontend/src/components/Navbar.tsx: updated, Dashboard link for owners

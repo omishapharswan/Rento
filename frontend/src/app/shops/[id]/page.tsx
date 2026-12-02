@@ -2,10 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import BookingModal from "@/components/BookingModal";
 import { getShop } from "@/lib/api";
-import { Shop } from "@/types";
+import { Shop, Vehicle } from "@/types";
 
 const ShopMap = dynamic(() => import("@/components/ShopMap"), {
   ssr: false,
@@ -13,16 +15,20 @@ const ShopMap = dynamic(() => import("@/components/ShopMap"), {
 });
 
 const conditionStyle: Record<string, string> = {
-  excellent: "bg-green-100 text-green-700",
-  good: "bg-blue-100 text-blue-700",
-  fair: "bg-yellow-100 text-yellow-700",
-  needs_service: "bg-red-100 text-red-700",
+  excellent: "bg-emerald-50 text-emerald-700",
+  good: "bg-sky-50 text-sky-700",
+  fair: "bg-amber-50 text-amber-700",
+  needs_service: "bg-rose-50 text-rose-700",
 };
 
 export default function ShopDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
+  const { user } = useAuth();
   const [shop, setShop] = useState<Shop | null>(null);
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<Vehicle | null>(null);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     getShop(params.id).then((data) => {
@@ -31,15 +37,24 @@ export default function ShopDetailPage() {
     });
   }, [params.id]);
 
+  function onBookClick(vehicle: Vehicle) {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+    setNotice("");
+    setSelected(vehicle);
+  }
+
   if (loading) {
-    return <main className="mx-auto max-w-5xl px-4 py-8 text-gray-500">Loading...</main>;
+    return <main className="mx-auto max-w-5xl px-4 py-8 text-slate-500">Loading...</main>;
   }
 
   if (!shop) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8">
-        <p className="text-gray-700">Shop not found.</p>
-        <Link href="/" className="text-blue-600 underline">
+        <p className="text-slate-700">Shop not found.</p>
+        <Link href="/" className="text-indigo-600 underline">
           Back to shops
         </Link>
       </main>
@@ -48,24 +63,27 @@ export default function ShopDetailPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link href="/" className="text-sm text-blue-600 hover:underline">
+      <Link href="/" className="text-sm font-medium text-indigo-600 hover:underline">
         &larr; Back to shops
       </Link>
 
       <div className="mt-3 flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{shop.name}</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-slate-900">{shop.name}</h1>
+          <p className="text-slate-600">
             {shop.address}, {shop.city}
           </p>
-          <p className="mt-1 text-sm text-gray-700">
-            &#9733; {shop.rating.toFixed(1)} ({shop.reviewCount} reviews)
+          <p className="mt-2 inline-flex items-center gap-2 text-sm">
+            <span className="rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">&#9733; {shop.rating.toFixed(1)}</span>
+            <span className="text-slate-500">{shop.reviewCount} reviews</span>
           </p>
         </div>
         {shop.isVerified && (
-          <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">Verified</span>
+          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">&#10003; Verified</span>
         )}
       </div>
+
+      {notice && <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{notice}</p>}
 
       {shop.latitude != null && shop.longitude != null && (
         <div className="mt-6">
@@ -73,27 +91,28 @@ export default function ShopDetailPage() {
         </div>
       )}
 
-      <h2 className="mt-8 text-xl font-semibold text-gray-900">Vehicles</h2>
+      <h2 className="mt-8 text-xl font-semibold text-slate-900">Vehicles</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {shop.vehicles.map((v) => (
-          <div key={v.id} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div key={v.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="font-semibold text-gray-900">{v.name}</h3>
-                <p className="text-sm capitalize text-gray-500">{v.category}</p>
+                <h3 className="font-semibold text-slate-900">{v.name}</h3>
+                <p className="text-sm capitalize text-slate-500">{v.category}</p>
               </div>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${conditionStyle[v.condition]}`}>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${conditionStyle[v.condition]}`}>
                 {v.condition.replace("_", " ")}
               </span>
             </div>
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-gray-900">
-                <span className="text-lg font-semibold">&#8377;{v.pricePerDay}</span>
-                <span className="text-sm text-gray-500"> /day</span>
+              <p className="text-slate-900">
+                <span className="text-lg font-bold">&#8377;{v.pricePerDay}</span>
+                <span className="text-sm text-slate-500"> /day</span>
               </p>
               <button
+                onClick={() => onBookClick(v)}
                 disabled={!v.isAvailable}
-                className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+                className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
               >
                 {v.isAvailable ? "Book" : "Unavailable"}
               </button>
@@ -101,6 +120,17 @@ export default function ShopDetailPage() {
           </div>
         ))}
       </div>
+
+      {selected && (
+        <BookingModal
+          vehicle={selected}
+          onClose={() => setSelected(null)}
+          onBooked={() => {
+            setSelected(null);
+            router.push("/bookings");
+          }}
+        />
+      )}
     </main>
   );
 }

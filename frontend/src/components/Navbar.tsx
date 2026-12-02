@@ -21,6 +21,7 @@ export default function Navbar() {
           <Link href="/#how-it-works" className="transition hover:text-indigo-600">How it works</Link>
           <Link href="/#shops" className="transition hover:text-indigo-600">Rental shops</Link>
           {user && <Link href="/bookings" className="transition hover:text-indigo-600">My bookings</Link>}
+          {user && user.role !== "user" && <Link href="/owner" className="transition hover:text-indigo-600">Dashboard</Link>}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -62,3 +63,4 @@ export default function Navbar() {
     </header>
   );
 }
+
