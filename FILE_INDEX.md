@@ -31,3 +31,8 @@
 - frontend/src/components/ShopCard.tsx: updated with link to shop detail
 - frontend/src/components/ShopMap.tsx: Leaflet map for a shop
 - frontend/src/app/shops/[id]/page.tsx: shop detail page with map and vehicles
+- backend/app/models/booking.py: Booking model
+- backend/app/schemas/booking.py: booking create, decision and output schemas
+- backend/app/services/pricing.py: rental price calculation
+- backend/app/api/bookings.py: create, list mine, list shop, cancel, accept/reject
+- backend/tests/test_pricing.py: pricing unit tests
