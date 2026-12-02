@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Booking, BookingStatus, cancelBooking, getMyBookings } from "@/lib/bookings";
 import { errorMessage } from "@/lib/auth";
+import ReviewForm from "@/components/ReviewForm";
 
 const statusStyle: Record<BookingStatus, string> = {
   pending: "bg-amber-50 text-amber-700",
@@ -14,6 +15,10 @@ const statusStyle: Record<BookingStatus, string> = {
   cancelled: "bg-slate-100 text-slate-600",
   completed: "bg-indigo-50 text-indigo-700",
 };
+
+function canReview(b: Booking) {
+  return (b.status === "confirmed" || b.status === "completed") && new Date(b.endTime) < new Date();
+}
 
 function fmt(iso: string) {
   return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -25,6 +30,8 @@ export default function BookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reviewing, setReviewing] = useState<Booking | null>(null);
+  const [notice, setNotice] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -61,6 +68,7 @@ export default function BookingsPage() {
       <p className="mt-1 text-slate-500">Track, manage and cancel your rentals.</p>
 
       {error && <p className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+      {notice && <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{notice}</p>}
 
       {loading || authLoading ? (
         <div className="mt-6 space-y-3">
@@ -95,6 +103,9 @@ export default function BookingsPage() {
                 </div>
                 <div className="flex items-center gap-4">
                   <p className="text-lg font-bold text-slate-900">&#8377;{b.totalAmount}</p>
+                  {canReview(b) && (
+                    <button onClick={() => setReviewing(b)} className="rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-medium text-indigo-600 transition hover:bg-indigo-50">Review</button>
+                  )}
                   {canCancel && (
                     <button
                       onClick={() => onCancel(b.id)}
@@ -109,6 +120,15 @@ export default function BookingsPage() {
           })}
         </div>
       )}
+    {reviewing && (
+        <ReviewForm bookingId={reviewing.id} vehicleName={reviewing.vehicleName} onClose={() => setReviewing(null)} onSubmitted={() => { setReviewing(null); setNotice("Thanks! Your review has been posted."); }} />
+      )}
     </main>
   );
 }
+
+
+
+
+
+

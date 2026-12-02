@@ -6,6 +6,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import BookingModal from "@/components/BookingModal";
+import ReviewList from "@/components/ReviewList";
+import { getShopReviews, Review } from "@/lib/reviews";
 import { getShop } from "@/lib/api";
 import { Shop, Vehicle } from "@/types";
 
@@ -29,8 +31,10 @@ export default function ShopDetailPage() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Vehicle | null>(null);
   const [notice, setNotice] = useState("");
+  const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
+    getShopReviews(params.id).then(setReviews);
     getShop(params.id).then((data) => {
       setShop(data);
       setLoading(false);
@@ -121,6 +125,9 @@ export default function ShopDetailPage() {
         ))}
       </div>
 
+      <h2 className="mt-10 text-xl font-semibold text-slate-900">Reviews</h2>
+      <div className="mt-4"><ReviewList reviews={reviews} /></div>
+
       {selected && (
         <BookingModal
           vehicle={selected}
@@ -134,3 +141,7 @@ export default function ShopDetailPage() {
     </main>
   );
 }
+
+
+
+

@@ -71,3 +71,11 @@
 - backend/app/main.py: updated, includes reviews router
 - backend/tests/test_sentiment.py: sentiment unit tests
 - backend/check_db.py: database connection and PostGIS check
+- ml/training/generate_reviews.py: synthetic review dataset generator (SYNTHETIC data)
+- ml/training/train_sentiment.py: TF-IDF + Logistic Regression training, saves ml/models/sentiment.joblib
+- frontend/src/lib/reviews.ts: review API client
+- frontend/src/components/StarRating.tsx: star display and input
+- frontend/src/components/ReviewForm.tsx: review modal (rating + comment)
+- frontend/src/components/ReviewList.tsx: shop review list with sentiment badge
+- frontend/src/app/bookings/page.tsx: updated, Review button and review modal
+- frontend/src/app/shops/[id]/page.tsx: updated, reviews section
