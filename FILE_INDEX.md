@@ -1,0 +1,8 @@
+# File Index
+
+- README.md: project overview
+- PROJECT_NOTES.md: decisions and architecture notes
+- REQUIREMENTS.md: feature tracking
+- FILE_INDEX.md: list of files and their purpose
+- DEVELOPMENT_LOG.md: completed and pending work
+- .gitignore: files excluded from Git
