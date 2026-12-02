@@ -57,3 +57,10 @@
 - frontend/src/app/shops/[id]/page.tsx: updated, Book button opens booking modal
 - frontend/src/app/owner/page.tsx: owner dashboard with stats and accept/reject
 - frontend/src/components/Navbar.tsx: updated, Dashboard link for owners
+- backend/app/schemas/vehicle.py: VehicleUpdate schema
+- backend/app/api/vehicles.py: PATCH and DELETE /vehicles/{id} (owner only)
+- backend/app/main.py: updated, includes vehicles router
+- frontend/src/lib/owner.ts: updated, createShop, addVehicle, updateVehicle, deleteVehicle
+- frontend/src/app/owner/shops/new/page.tsx: shop registration form
+- frontend/src/components/VehicleManager.tsx: add, edit condition/availability, delete vehicles
+- frontend/src/app/owner/page.tsx: updated, vehicle manager and register shop links

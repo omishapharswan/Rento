@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { errorMessage } from "@/lib/auth";
 import { Booking, BookingStatus } from "@/lib/bookings";
 import { decideBooking, getMyShops, getShopBookings } from "@/lib/owner";
+import VehicleManager from "@/components/VehicleManager";
 import { Shop } from "@/types";
 
 const statusStyle: Record<BookingStatus, string> = {
@@ -90,7 +91,7 @@ export default function OwnerDashboardPage() {
       ) : shops.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-lg font-semibold text-slate-800">You have not registered a shop yet</p>
-          <p className="mt-1 text-sm text-slate-500">Shop registration form comes in the next step.</p>
+          <Link href="/owner/shops/new" className="mt-4 inline-block rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700">Register your shop</Link>
         </div>
       ) : (
         <>
@@ -127,6 +128,10 @@ export default function OwnerDashboardPage() {
               <p className="mt-1 text-3xl font-bold text-slate-900">&#8377;{revenue}</p>
             </div>
           </div>
+
+          {activeShop && <VehicleManager key={activeShop.id} shop={activeShop} />}
+
+          <Link href="/owner/shops/new" className="mt-8 inline-block text-sm font-medium text-indigo-600 hover:underline">+ Register another shop</Link>
 
           <h2 className="mt-10 text-xl font-semibold text-slate-900">Booking requests</h2>
           {bookings.length === 0 ? (
@@ -176,3 +181,4 @@ export default function OwnerDashboardPage() {
     </main>
   );
 }
+
