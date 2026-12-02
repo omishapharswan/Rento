@@ -22,3 +22,7 @@
 - backend/app/schemas/user.py: register, user and token schemas
 - backend/app/api/deps.py: current-user and role dependencies
 - backend/app/api/auth.py: /auth/register, /auth/login, /auth/me
+- backend/app/models/shop.py: Shop and Vehicle SQLAlchemy models
+- backend/app/schemas/shop.py: shop and vehicle schemas (camelCase output)
+- backend/app/api/shops.py: GET /shops (nearby, search, category), GET /shops/{id}, POST /shops, POST /shops/{id}/vehicles
+- backend/seed_demo.py: demo owner, 3 Goa shops and vehicles
