@@ -1,10 +1,10 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, bookings, kyc, owner, payments, reviews, shops, vehicles
+from app.api import admin, auth, bookings, kyc, owner, payments, ranking, reviews, shops, vehicles
 from app.core.config import settings
 
-app = FastAPI(title="Rento API", version="0.9.0")
+app = FastAPI(title="Rento API", version="0.10.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,11 +17,13 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(kyc.router)
 app.include_router(shops.router)
+app.include_router(ranking.router)
 app.include_router(vehicles.router)
 app.include_router(bookings.router)
 app.include_router(payments.router)
 app.include_router(owner.router)
 app.include_router(reviews.router)
+app.include_router(admin.router)
 
 
 @app.get("/health")

@@ -101,3 +101,13 @@
 - frontend/src/lib/payments.ts: payments API client and Razorpay checkout loader
 - frontend/src/components/PayButton.tsx: Razorpay checkout button
 - frontend/src/app/bookings/page.tsx: updated, Pay now button and Paid badge
+- backend/app/services/ranking.py: Bayesian-average rating + sentiment + cancellation-rate shop ranking (pure functions)
+- backend/app/schemas/ml.py: ShopRankOut and SuspiciousBookingOut schemas
+- backend/app/api/ranking.py: GET /ranking/shops (ranked shops, optional nearby filter)
+- backend/app/ml/anomaly.py: suspicious booking scoring (Isolation Forest if trained, rules fallback)
+- backend/app/api/admin.py: GET /admin/suspicious-bookings (admin only)
+- backend/app/main.py: updated, includes ranking and admin routers
+- backend/tests/test_ranking.py: ranking unit tests
+- backend/tests/test_anomaly.py: anomaly scoring unit tests
+- ml/training/generate_bookings.py: synthetic booking dataset generator (SYNTHETIC data, injected anomalies)
+- ml/training/train_anomaly.py: Isolation Forest training, saves ml/models/anomaly.joblib
