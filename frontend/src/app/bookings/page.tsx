@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Booking, BookingStatus, cancelBooking, getMyBookings } from "@/lib/bookings";
 import { errorMessage } from "@/lib/auth";
+import PayButton from "@/components/PayButton";
+import { getPaidBookingIds } from "@/lib/payments";
 import ReviewForm from "@/components/ReviewForm";
 
 const statusStyle: Record<BookingStatus, string> = {
@@ -32,10 +34,12 @@ export default function BookingsPage() {
   const [error, setError] = useState("");
   const [reviewing, setReviewing] = useState<Booking | null>(null);
   const [notice, setNotice] = useState("");
+  const [paidIds, setPaidIds] = useState<string[]>([]);
 
   const load = useCallback(async () => {
     try {
       setBookings(await getMyBookings());
+      setPaidIds(await getPaidBookingIds());
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -87,7 +91,7 @@ export default function BookingsPage() {
         <div className="mt-6 space-y-4">
           {bookings.map((b) => {
             const canCancel =
-              (b.status === "pending" || b.status === "confirmed") && new Date(b.startTime) > new Date();
+              (b.status === "pending" || b.status === "confirmed") && new Date(b.startTime) > new Date() && !paidIds.includes(b.id);
             return (
               <div key={b.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -105,6 +109,12 @@ export default function BookingsPage() {
                   <p className="text-lg font-bold text-slate-900">&#8377;{b.totalAmount}</p>
                   {canReview(b) && (
                     <button onClick={() => setReviewing(b)} className="rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-medium text-indigo-600 transition hover:bg-indigo-50">Review</button>
+                  )}
+                  {paidIds.includes(b.id) && (
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Paid</span>
+                  )}
+                  {b.status === "confirmed" && !paidIds.includes(b.id) && new Date(b.endTime) > new Date() && (
+                    <PayButton booking={b} onPaid={() => { setNotice("Payment successful."); load(); }} onError={setError} />
                   )}
                   {canCancel && (
                     <button
@@ -126,6 +136,11 @@ export default function BookingsPage() {
     </main>
   );
 }
+
+
+
+
+
 
 
 

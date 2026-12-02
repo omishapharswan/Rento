@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.models.booking import Booking
+from app.models.payment import Payment
 from app.models.shop import Shop, Vehicle
 from app.models.user import User
 from app.schemas.booking import BookingCreate, BookingDecision, BookingOut
@@ -91,6 +92,8 @@ def cancel_booking(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Booking cannot be cancelled")
     if _utc(booking.start_time) <= datetime.now(timezone.utc):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Rental already started")
+    if db.scalar(select(Payment.id).where(Payment.booking_id == booking.id, Payment.status == "paid").limit(1)):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Paid bookings cannot be cancelled online. Contact the shop for a refund.")
     booking.status = "cancelled"
     booking.cancellation_reason = reason
     db.commit()
@@ -115,5 +118,7 @@ def decide_booking(
     db.commit()
     db.refresh(booking)
     return booking
+
+
 
 

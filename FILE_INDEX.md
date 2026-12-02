@@ -90,3 +90,14 @@
 - frontend/src/app/kyc/page.tsx: identity verification page
 - frontend/src/components/BookingModal.tsx: updated, link to /kyc on KYC error
 - frontend/src/components/Navbar.tsx: updated, Verify ID link
+- backend/app/models/payment.py: Payment model (Razorpay order, payment id, signature, status)
+- backend/app/schemas/payment.py: order create/out, verify, payment out schemas
+- backend/app/services/payments.py: Razorpay config, order creation via REST, HMAC signature verification, paise conversion
+- backend/app/api/payments.py: POST /payments/order, POST /payments/verify, GET /payments/paid
+- backend/app/main.py: updated, includes payments router
+- backend/app/api/bookings.py: updated, paid bookings cannot be cancelled online
+- backend/tests/test_payments.py: signature and paise conversion tests
+- backend/.env.example: updated, Razorpay test key placeholders
+- frontend/src/lib/payments.ts: payments API client and Razorpay checkout loader
+- frontend/src/components/PayButton.tsx: Razorpay checkout button
+- frontend/src/app/bookings/page.tsx: updated, Pay now button and Paid badge
