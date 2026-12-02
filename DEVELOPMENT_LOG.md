@@ -16,3 +16,4 @@
 - Frontend shop detail page, Leaflet map, API client updated (Book button not wired yet)
 - Bookings API written (double-booking blocked by DB constraint, needs Supabase to test); pricing unit tests added
 - Professional UI pass: navbar, footer, hero, filters, geolocation, redesigned cards
+- Frontend auth (login, register, session context), auth-aware navbar, My Bookings page; not tested end-to-end until Supabase is connected

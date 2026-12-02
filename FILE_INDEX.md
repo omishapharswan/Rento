@@ -42,3 +42,11 @@
 - frontend/src/components/Footer.tsx: site footer
 - frontend/src/components/ShopCard.tsx: redesigned shop card
 - frontend/src/app/page.tsx: redesigned home page (hero, search, location, filters, how it works)
+- frontend/src/lib/auth.ts: token storage, axios auth interceptor, login/register/me requests
+- frontend/src/lib/bookings.ts: booking API client (list mine, cancel, create)
+- frontend/src/components/AuthProvider.tsx: auth context (user, login, logout)
+- frontend/src/components/Navbar.tsx: updated, auth-aware
+- frontend/src/app/layout.tsx: updated, wraps app in AuthProvider
+- frontend/src/app/login/page.tsx: login page
+- frontend/src/app/register/page.tsx: register page (renter or owner)
+- frontend/src/app/bookings/page.tsx: my bookings with cancel
