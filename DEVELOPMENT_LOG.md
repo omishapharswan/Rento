@@ -11,3 +11,4 @@
 - Phase 6: auth, shops, vehicles, bookings APIs
 - Phase 5: frontend pages
 - Frontend home page, shop card, API client, types, mock data
+- Auth code written (register, login, me, role guard); not tested until Supabase DB is connected

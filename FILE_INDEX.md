@@ -17,3 +17,8 @@
 - frontend/src/lib/api.ts: axios client and getShops()
 - frontend/src/components/ShopCard.tsx: shop card component
 - frontend/src/app/page.tsx: home page with search and filter
+- backend/app/models/user.py: User SQLAlchemy model
+- backend/app/core/security.py: bcrypt hashing and JWT helpers
+- backend/app/schemas/user.py: register, user and token schemas
+- backend/app/api/deps.py: current-user and role dependencies
+- backend/app/api/auth.py: /auth/register, /auth/login, /auth/me
