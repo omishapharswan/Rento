@@ -19,3 +19,4 @@
 - Frontend auth (login, register, session context), auth-aware navbar, My Bookings page; not tested end-to-end until Supabase is connected
 - Booking flow (modal) and owner dashboard written; not tested end-to-end until Supabase is connected
 - Owner shop registration and vehicle management written; not tested end-to-end until Supabase is connected
+- Reviews API with sentiment analysis written; review column types assumed to match schema.sql, verify after Supabase setup

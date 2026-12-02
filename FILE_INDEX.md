@@ -64,3 +64,10 @@
 - frontend/src/app/owner/shops/new/page.tsx: shop registration form
 - frontend/src/components/VehicleManager.tsx: add, edit condition/availability, delete vehicles
 - frontend/src/app/owner/page.tsx: updated, vehicle manager and register shop links
+- backend/app/ml/sentiment.py: review sentiment (trained model if present, lexicon fallback)
+- backend/app/models/review.py: Review model
+- backend/app/schemas/review.py: review create and output schemas
+- backend/app/api/reviews.py: POST /reviews (sentiment + shop rating recompute), GET /reviews/shop/{id}
+- backend/app/main.py: updated, includes reviews router
+- backend/tests/test_sentiment.py: sentiment unit tests
+- backend/check_db.py: database connection and PostGIS check
