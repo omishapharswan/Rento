@@ -13,3 +13,4 @@
 - Frontend home page, shop card, API client, types, mock data
 - Auth code written (register, login, me, role guard); not tested until Supabase DB is connected
 - Shops and vehicles API written (not tested until Supabase is connected)
+- Frontend shop detail page, Leaflet map, API client updated (Book button not wired yet)

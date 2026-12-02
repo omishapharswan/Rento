@@ -4,8 +4,11 @@ export type VehicleCondition = "excellent" | "good" | "fair" | "needs_service";
 export interface Vehicle {
   id: string;
   name: string;
+  brand?: string | null;
+  model?: string | null;
   category: VehicleCategory;
   pricePerDay: number;
+  pricePerHour?: number | null;
   condition: VehicleCondition;
   isAvailable: boolean;
 }
@@ -19,5 +22,7 @@ export interface Shop {
   rating: number;
   reviewCount: number;
   isVerified: boolean;
+  latitude?: number | null;
+  longitude?: number | null;
   vehicles: Vehicle[];
 }

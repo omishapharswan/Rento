@@ -1,8 +1,9 @@
-﻿import { Shop } from "@/types";
+﻿import Link from "next/link";
+import { Shop } from "@/types";
 
 export default function ShopCard({ shop }: { shop: Shop }) {
   const available = shop.vehicles.filter((v) => v.isAvailable).length;
-  const startingPrice = Math.min(...shop.vehicles.map((v) => v.pricePerDay));
+  const startingPrice = shop.vehicles.length ? Math.min(...shop.vehicles.map((v) => v.pricePerDay)) : 0;
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md">
@@ -21,8 +22,8 @@ export default function ShopCard({ shop }: { shop: Shop }) {
       </div>
 
       <div className="mt-3 flex items-center gap-4 text-sm text-gray-700">
-        <span>⭐ {shop.rating.toFixed(1)} ({shop.reviewCount})</span>
-        <span>📍 {shop.distanceKm} km</span>
+        <span>&#9733; {shop.rating.toFixed(1)} ({shop.reviewCount})</span>
+        {shop.distanceKm > 0 && <span>{shop.distanceKm} km away</span>}
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
@@ -40,13 +41,14 @@ export default function ShopCard({ shop }: { shop: Shop }) {
 
       <div className="mt-4 flex items-center justify-between">
         <p className="text-sm text-gray-600">
-          From <span className="font-semibold text-gray-900">₹{startingPrice}</span>/day
-          {" · "}
-          {available} available
+          From <span className="font-semibold text-gray-900">&#8377;{startingPrice}</span>/day &middot; {available} available
         </p>
-        <button className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">
+        <Link
+          href={`/shops/${shop.id}`}
+          className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+        >
           View vehicles
-        </button>
+        </Link>
       </div>
     </div>
   );

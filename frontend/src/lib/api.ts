@@ -7,12 +7,37 @@ export const api = axios.create({
   timeout: 5000,
 });
 
-// Falls back to mock data until the backend /shops endpoint exists.
-export async function getShops(): Promise<Shop[]> {
+export interface ShopQuery {
+  lat?: number;
+  lng?: number;
+  radiusKm?: number;
+  q?: string;
+  category?: string;
+}
+
+// Falls back to mock data when the backend is unreachable.
+export async function getShops(query: ShopQuery = {}): Promise<Shop[]> {
   try {
-    const res = await api.get<Shop[]>("/shops");
+    const res = await api.get<Shop[]>("/shops", {
+      params: {
+        lat: query.lat,
+        lng: query.lng,
+        radius_km: query.radiusKm,
+        q: query.q,
+        category: query.category,
+      },
+    });
     return res.data;
   } catch {
     return mockShops;
+  }
+}
+
+export async function getShop(id: string): Promise<Shop | null> {
+  try {
+    const res = await api.get<Shop>(`/shops/${id}`);
+    return res.data;
+  } catch {
+    return mockShops.find((s) => s.id === id) ?? null;
   }
 }

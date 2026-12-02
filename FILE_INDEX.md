@@ -26,3 +26,8 @@
 - backend/app/schemas/shop.py: shop and vehicle schemas (camelCase output)
 - backend/app/api/shops.py: GET /shops (nearby, search, category), GET /shops/{id}, POST /shops, POST /shops/{id}/vehicles
 - backend/seed_demo.py: demo owner, 3 Goa shops and vehicles
+- frontend/src/types/index.ts: updated with lat/lng and vehicle fields
+- frontend/src/lib/api.ts: updated with getShops(query) and getShop(id)
+- frontend/src/components/ShopCard.tsx: updated with link to shop detail
+- frontend/src/components/ShopMap.tsx: Leaflet map for a shop
+- frontend/src/app/shops/[id]/page.tsx: shop detail page with map and vehicles
