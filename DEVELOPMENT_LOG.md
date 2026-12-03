@@ -26,3 +26,4 @@
 - Shop ranking service and API, synthetic booking data, Isolation Forest suspicious-booking detector and admin endpoint written; DB-backed endpoints not tested until Supabase is connected
 - Hybrid recommender (fixed-weight content similarity + popularity, no trained model) with API and home page section written; DB-backed endpoints not tested until Supabase is connected
 - Demand forecasting (synthetic data, Gradient Boosting, rules fallback), forecast API and owner dashboard chart written; /forecast/shop needs a database, not tested until Supabase is connected
+- Admin risk review page, schema tests, CI workflow, Render blueprint, ML report and deployment guide written; fixed demo owner email and pinned userBookings24h alias; CI and Render config not yet run

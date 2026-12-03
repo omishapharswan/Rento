@@ -7,7 +7,7 @@ from app.core.security import hash_password
 from app.models.shop import Shop, Vehicle
 from app.models.user import User
 
-OWNER_EMAIL = "demo.owner@rento.test"
+OWNER_EMAIL = "demo.owner@rento-demo.com"
 
 SHOPS = [
     ("Coastal Wheels", "12 Beach Road, Calangute", 15.5439, 73.7553, True, 4.70, 212, [
@@ -63,3 +63,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

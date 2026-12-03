@@ -129,3 +129,14 @@
 - frontend/src/lib/forecast.ts: forecast API client
 - frontend/src/components/DemandForecast.tsx: 14-day demand outlook chart
 - frontend/src/app/owner/page.tsx: updated, demand outlook section
+- backend/app/schemas/ml.py: updated, explicit userBookings24h alias
+- backend/seed_demo.py: updated, demo owner email changed to a valid domain
+- backend/tests/test_schemas.py: schema validation and camelCase contract tests
+- frontend/src/lib/admin.ts: admin API client (suspicious bookings)
+- frontend/src/app/admin/page.tsx: admin booking risk review page
+- frontend/src/components/Navbar.tsx: updated, Admin link for admins
+- scripts/train_all.py: generates all synthetic data and trains all ML models
+- .github/workflows/ci.yml: CI (backend pytest and import check, frontend type check)
+- render.yaml: Render blueprint for the backend
+- docs/ML_REPORT.md: ML methods, synthetic data statement, limitations
+- docs/DEPLOYMENT.md: Supabase, Render and Vercel deployment steps

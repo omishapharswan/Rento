@@ -1,6 +1,8 @@
 ﻿import uuid
 from datetime import datetime
 
+from pydantic import Field
+
 from app.schemas.shop import CamelModel, ShopOut
 
 
@@ -14,7 +16,7 @@ class SuspiciousBookingOut(CamelModel):
     vehicle_name: str
     total_amount: float
     created_at: datetime
-    user_bookings_24h: int
+    user_bookings_24h: int = Field(alias="userBookings24h")
     risk_score: float
     is_suspicious: bool
     method: str
