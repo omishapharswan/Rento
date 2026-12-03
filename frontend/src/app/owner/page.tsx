@@ -8,6 +8,7 @@ import { errorMessage } from "@/lib/auth";
 import { Booking, BookingStatus } from "@/lib/bookings";
 import { decideBooking, getMyShops, getShopBookings } from "@/lib/owner";
 import VehicleManager from "@/components/VehicleManager";
+import DemandForecast from "@/components/DemandForecast";
 import { Shop } from "@/types";
 
 const statusStyle: Record<BookingStatus, string> = {
@@ -129,6 +130,8 @@ export default function OwnerDashboardPage() {
             </div>
           </div>
 
+          {activeShop && <DemandForecast key={activeShop.id} shopId={activeShop.id} />}
+
           {activeShop && <VehicleManager key={activeShop.id} shop={activeShop} />}
 
           <Link href="/owner/shops/new" className="mt-8 inline-block text-sm font-medium text-indigo-600 hover:underline">+ Register another shop</Link>
@@ -181,4 +184,6 @@ export default function OwnerDashboardPage() {
     </main>
   );
 }
+
+
 

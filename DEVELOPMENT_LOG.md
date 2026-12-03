@@ -25,3 +25,4 @@
 - Razorpay test-mode payments written (order, signature verify, Pay button); payments columns and payment_status labels assumed, verify against schema.sql; not tested until Supabase and test keys are set
 - Shop ranking service and API, synthetic booking data, Isolation Forest suspicious-booking detector and admin endpoint written; DB-backed endpoints not tested until Supabase is connected
 - Hybrid recommender (fixed-weight content similarity + popularity, no trained model) with API and home page section written; DB-backed endpoints not tested until Supabase is connected
+- Demand forecasting (synthetic data, Gradient Boosting, rules fallback), forecast API and owner dashboard chart written; /forecast/shop needs a database, not tested until Supabase is connected

@@ -119,3 +119,13 @@
 - frontend/src/lib/recommendations.ts: recommendations API client
 - frontend/src/components/RecommendedVehicles.tsx: Picked for you / Most booked vehicles section
 - frontend/src/app/page.tsx: updated, recommendations section on home page
+- ml/training/generate_demand.py: synthetic daily demand generator per category (SYNTHETIC data, seasonality + Poisson noise)
+- ml/training/train_demand.py: Gradient Boosting demand forecaster, time-based holdout, saves ml/models/demand.joblib
+- backend/app/ml/demand.py: demand forecast (trained model if present, seasonal rules fallback)
+- backend/app/schemas/forecast.py: DemandPointOut schema
+- backend/app/api/forecast.py: GET /forecast/demand, GET /forecast/shop/{shop_id} (owner/admin)
+- backend/app/main.py: updated, includes forecast router
+- backend/tests/test_demand.py: demand forecast unit tests
+- frontend/src/lib/forecast.ts: forecast API client
+- frontend/src/components/DemandForecast.tsx: 14-day demand outlook chart
+- frontend/src/app/owner/page.tsx: updated, demand outlook section
