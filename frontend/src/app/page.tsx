@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ShopCard from "@/components/ShopCard";
+import RecommendedVehicles from "@/components/RecommendedVehicles";
 import { getShops } from "@/lib/api";
 import { Shop, VehicleCategory } from "@/types";
 
@@ -110,6 +111,8 @@ export default function Home() {
         </div>
       </section>
 
+      <RecommendedVehicles />
+
       <section id="shops" className="mx-auto max-w-6xl px-4 py-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -182,3 +185,5 @@ export default function Home() {
     </main>
   );
 }
+
+

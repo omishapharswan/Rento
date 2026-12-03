@@ -111,3 +111,11 @@
 - backend/tests/test_anomaly.py: anomaly scoring unit tests
 - ml/training/generate_bookings.py: synthetic booking dataset generator (SYNTHETIC data, injected anomalies)
 - ml/training/train_anomaly.py: Isolation Forest training, saves ml/models/anomaly.joblib
+- backend/app/services/recommender.py: hybrid recommender (content similarity + log-scaled popularity), pure functions
+- backend/app/schemas/recommend.py: RecommendedVehicleOut schema
+- backend/app/api/recommendations.py: GET /recommendations/popular, /similar/{vehicle_id}, /for-me
+- backend/app/main.py: updated, includes recommendations router
+- backend/tests/test_recommender.py: recommender unit tests
+- frontend/src/lib/recommendations.ts: recommendations API client
+- frontend/src/components/RecommendedVehicles.tsx: Picked for you / Most booked vehicles section
+- frontend/src/app/page.tsx: updated, recommendations section on home page
