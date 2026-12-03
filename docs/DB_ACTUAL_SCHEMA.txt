@@ -1,0 +1,146 @@
+COLUMNS
+bookings.id | uuid | nullable=NO | default=gen_random_uuid()
+bookings.user_id | uuid | nullable=NO | default=None
+bookings.vehicle_id | uuid | nullable=NO | default=None
+bookings.shop_id | uuid | nullable=NO | default=None
+bookings.start_time | timestamptz | nullable=NO | default=None
+bookings.end_time | timestamptz | nullable=NO | default=None
+bookings.total_amount | numeric | nullable=NO | default=None
+bookings.status | booking_status | nullable=NO | default='pending'::booking_status
+bookings.cancellation_reason | text | nullable=YES | default=None
+bookings.created_at | timestamptz | nullable=NO | default=now()
+kyc_verifications.id | uuid | nullable=NO | default=gen_random_uuid()
+kyc_verifications.user_id | uuid | nullable=NO | default=None
+kyc_verifications.status | kyc_status | nullable=NO | default='not_started'::kyc_status
+kyc_verifications.provider | varchar | nullable=YES | default=None
+kyc_verifications.provider_reference | varchar | nullable=YES | default=None
+kyc_verifications.verified_at | timestamptz | nullable=YES | default=None
+kyc_verifications.created_at | timestamptz | nullable=NO | default=now()
+payments.id | uuid | nullable=NO | default=gen_random_uuid()
+payments.booking_id | uuid | nullable=NO | default=None
+payments.razorpay_order_id | varchar | nullable=YES | default=None
+payments.razorpay_payment_id | varchar | nullable=YES | default=None
+payments.amount | numeric | nullable=NO | default=None
+payments.status | payment_status | nullable=NO | default='created'::payment_status
+payments.created_at | timestamptz | nullable=NO | default=now()
+reviews.id | uuid | nullable=NO | default=gen_random_uuid()
+reviews.booking_id | uuid | nullable=NO | default=None
+reviews.user_id | uuid | nullable=NO | default=None
+reviews.shop_id | uuid | nullable=NO | default=None
+reviews.vehicle_id | uuid | nullable=NO | default=None
+reviews.rating | int2 | nullable=NO | default=None
+reviews.comment | text | nullable=YES | default=None
+reviews.sentiment_label | varchar | nullable=YES | default=None
+reviews.sentiment_score | numeric | nullable=YES | default=None
+reviews.created_at | timestamptz | nullable=NO | default=now()
+shops.id | uuid | nullable=NO | default=gen_random_uuid()
+shops.owner_id | uuid | nullable=NO | default=None
+shops.name | varchar | nullable=NO | default=None
+shops.description | text | nullable=YES | default=None
+shops.address | text | nullable=NO | default=None
+shops.city | varchar | nullable=NO | default=None
+shops.location | geography | nullable=NO | default=None
+shops.phone | varchar | nullable=YES | default=None
+shops.is_verified | bool | nullable=NO | default=false
+shops.avg_rating | numeric | nullable=NO | default=0
+shops.review_count | int4 | nullable=NO | default=0
+shops.created_at | timestamptz | nullable=NO | default=now()
+users.id | uuid | nullable=NO | default=gen_random_uuid()
+users.full_name | varchar | nullable=NO | default=None
+users.email | varchar | nullable=NO | default=None
+users.phone | varchar | nullable=YES | default=None
+users.password_hash | text | nullable=NO | default=None
+users.role | user_role | nullable=NO | default='user'::user_role
+users.is_active | bool | nullable=NO | default=true
+users.created_at | timestamptz | nullable=NO | default=now()
+vehicle_images.id | uuid | nullable=NO | default=gen_random_uuid()
+vehicle_images.vehicle_id | uuid | nullable=NO | default=None
+vehicle_images.image_url | text | nullable=NO | default=None
+vehicle_images.taken_at | timestamptz | nullable=NO | default=now()
+vehicles.id | uuid | nullable=NO | default=gen_random_uuid()
+vehicles.shop_id | uuid | nullable=NO | default=None
+vehicles.name | varchar | nullable=NO | default=None
+vehicles.brand | varchar | nullable=YES | default=None
+vehicles.model | varchar | nullable=YES | default=None
+vehicles.category | vehicle_category | nullable=NO | default=None
+vehicles.model_year | int2 | nullable=YES | default=None
+vehicles.price_per_hour | numeric | nullable=YES | default=None
+vehicles.price_per_day | numeric | nullable=NO | default=None
+vehicles.condition | vehicle_condition | nullable=NO | default='good'::vehicle_condition
+vehicles.is_available | bool | nullable=NO | default=true
+vehicles.specs | jsonb | nullable=NO | default='{}'::jsonb
+vehicles.created_at | timestamptz | nullable=NO | default=now()
+
+ENUMS
+aal_level: aal1
+aal_level: aal2
+aal_level: aal3
+action: INSERT
+action: UPDATE
+action: DELETE
+action: TRUNCATE
+action: ERROR
+booking_status: pending
+booking_status: confirmed
+booking_status: rejected
+booking_status: cancelled
+booking_status: completed
+buckettype: STANDARD
+buckettype: ANALYTICS
+buckettype: VECTOR
+code_challenge_method: s256
+code_challenge_method: plain
+equality_op: eq
+equality_op: neq
+equality_op: lt
+equality_op: lte
+equality_op: gt
+equality_op: gte
+equality_op: in
+equality_op: like
+equality_op: ilike
+equality_op: is
+equality_op: match
+equality_op: imatch
+equality_op: isdistinct
+factor_status: unverified
+factor_status: verified
+factor_type: totp
+factor_type: webauthn
+factor_type: phone
+factor_type: recovery_code
+kyc_status: not_started
+kyc_status: pending
+kyc_status: verified
+kyc_status: failed
+oauth_authorization_status: pending
+oauth_authorization_status: approved
+oauth_authorization_status: denied
+oauth_authorization_status: expired
+oauth_client_type: public
+oauth_client_type: confidential
+oauth_registration_type: dynamic
+oauth_registration_type: manual
+oauth_response_type: code
+one_time_token_type: confirmation_token
+one_time_token_type: reauthentication_token
+one_time_token_type: recovery_token
+one_time_token_type: email_change_token_new
+one_time_token_type: email_change_token_current
+one_time_token_type: phone_change_token
+payment_status: created
+payment_status: paid
+payment_status: failed
+payment_status: refunded
+user_role: user
+user_role: owner
+user_role: admin
+vehicle_category: bicycle
+vehicle_category: scooter
+vehicle_category: bike
+vehicle_category: car
+vehicle_category: suv
+vehicle_condition: excellent
+vehicle_condition: good
+vehicle_condition: fair
+vehicle_condition: needs_service

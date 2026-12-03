@@ -27,3 +27,6 @@
 - Hybrid recommender (fixed-weight content similarity + popularity, no trained model) with API and home page section written; DB-backed endpoints not tested until Supabase is connected
 - Demand forecasting (synthetic data, Gradient Boosting, rules fallback), forecast API and owner dashboard chart written; /forecast/shop needs a database, not tested until Supabase is connected
 - Admin risk review page, schema tests, CI workflow, Render blueprint, ML report and deployment guide written; fixed demo owner email and pinned userBookings24h alias; CI and Render config not yet run
+
+## 2026-12-03
+- Added Supabase setup tooling (env writer, schema check, setup runner). Database run not yet confirmed.

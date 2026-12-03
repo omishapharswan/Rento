@@ -140,3 +140,10 @@
 - render.yaml: Render blueprint for the backend
 - docs/ML_REPORT.md: ML methods, synthetic data statement, limitations
 - docs/DEPLOYMENT.md: Supabase, Render and Vercel deployment steps
+
+## Supabase setup
+- scripts/write_env.py - writes backend/.env from prompts
+- scripts/setup_db.ps1 - env, connection check, schema check, seed
+- backend/check_schema.py - verifies tables/extensions, dumps columns and enums
+- backend/tests/test_env_tools.py - tests for write_env.py
+- docs/SUPABASE_SETUP.md - setup steps

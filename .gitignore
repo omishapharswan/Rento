@@ -8,3 +8,5 @@ __pycache__/
 *.log
 ml/data/raw/*
 !ml/data/raw/.gitkeep
+
+backend/.env
