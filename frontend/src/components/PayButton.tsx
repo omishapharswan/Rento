@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -35,7 +35,7 @@ export default function PayButton({ booking, onPaid, onError }: Props) {
         description: booking.vehicleName,
         order_id: order.orderId,
         prefill: { name: user?.full_name, email: user?.email, contact: user?.phone ?? undefined },
-        theme: { color: "#4f46e5" },
+        theme: { color: "#1f4d45" },
         modal: { ondismiss: () => setBusy(false) },
         handler: async (response) => {
           try {
