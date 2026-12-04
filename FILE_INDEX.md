@@ -147,3 +147,16 @@
 - backend/check_schema.py - verifies tables/extensions, dumps columns and enums
 - backend/tests/test_env_tools.py - tests for write_env.py
 - docs/SUPABASE_SETUP.md - setup steps
+
+## Smoke test
+- backend/tests/test_smoke_db.py - end-to-end booking flow against the database
+- backend/tests/smoke_helpers.py - test helpers
+- backend/cleanup_smoke_data.py - removes smoke test rows
+- backend/dump_contract.py - writes docs/API_CONTRACT.txt
+- scripts/run_smoke.ps1 - runs the smoke test
+- docs/TESTING.md - how to test
+
+## Schema fixes
+- backend/migrations/001_payments_columns.sql - adds payments.razorpay_signature and currency
+- backend/apply_migration.py - runs a migration file
+- backend/tests/test_models_match_db.py - compares models with the live database

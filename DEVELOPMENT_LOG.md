@@ -30,3 +30,10 @@
 
 ## 2026-12-03
 - Added Supabase setup tooling (env writer, schema check, setup runner). Database run not yet confirmed.
+
+## 2026-12-03
+- Supabase connected, schema check passed, 3 demo shops seeded.
+- Added database smoke test (result not yet confirmed).
+
+## 2026-12-03
+- Fixed KYC, payment and review model mismatches (test result not yet confirmed).

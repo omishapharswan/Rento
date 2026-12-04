@@ -128,3 +128,6 @@ CREATE TABLE reviews (
 
 CREATE INDEX idx_reviews_shop ON reviews (shop_id);
 CREATE INDEX idx_reviews_vehicle ON reviews (vehicle_id);
+alter table payments add column if not exists razorpay_signature varchar(256);
+alter table payments add column if not exists currency varchar(3) not null default 'INR';
+

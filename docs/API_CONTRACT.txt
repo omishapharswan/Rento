@@ -1,0 +1,75 @@
+POST /auth/register
+    full_name (required)
+    email (required)
+    phone
+    password (required)
+    role
+POST /auth/login
+    grant_type
+    username (required)
+    password (required)
+    scope
+    client_id
+    client_secret
+GET /auth/me
+GET /kyc/status
+POST /kyc/start
+POST /kyc/confirm
+    code (required)
+GET /shops
+POST /shops
+    name (required)
+    description
+    address (required)
+    city (required)
+    latitude (required)
+    longitude (required)
+    phone
+GET /shops/{shop_id}
+POST /shops/{shop_id}/vehicles
+    name (required)
+    brand
+    model
+    category (required)
+    modelYear
+    pricePerHour
+    pricePerDay (required)
+    condition
+    specs
+GET /ranking/shops
+GET /recommendations/popular
+GET /recommendations/similar/{vehicle_id}
+GET /recommendations/for-me
+PATCH /vehicles/{vehicle_id}
+    name
+    pricePerDay
+    pricePerHour
+    condition
+    isAvailable
+DELETE /vehicles/{vehicle_id}
+POST /bookings
+    vehicleId (required)
+    startTime (required)
+    endTime (required)
+GET /bookings/me
+GET /bookings/shop/{shop_id}
+POST /bookings/{booking_id}/cancel
+POST /bookings/{booking_id}/decision
+    action (required)
+POST /payments/order
+    bookingId (required)
+POST /payments/verify
+    razorpayOrderId (required)
+    razorpayPaymentId (required)
+    razorpaySignature (required)
+GET /payments/paid
+GET /owner/shops
+POST /reviews
+    bookingId (required)
+    rating (required)
+    comment
+GET /reviews/shop/{shop_id}
+GET /forecast/demand
+GET /forecast/shop/{shop_id}
+GET /admin/suspicious-bookings
+GET /health
