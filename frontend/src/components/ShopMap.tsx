@@ -11,19 +11,21 @@ interface Props {
 
 export default function ShopMap({ latitude, longitude, label }: Props) {
   return (
-    <MapContainer
-      center={[latitude, longitude]}
-      zoom={14}
-      scrollWheelZoom={false}
-      style={{ height: "260px", width: "100%", borderRadius: "0.75rem" }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <CircleMarker center={[latitude, longitude]} radius={10} pathOptions={{ color: "#1f4d45", fillOpacity: 0.8 }}>
-        <Popup>{label}</Popup>
-      </CircleMarker>
-    </MapContainer>
+    <div className="relative z-0 overflow-hidden rounded-2xl border border-line bg-slate-100">
+      <MapContainer
+        center={[latitude, longitude]}
+        zoom={14}
+        scrollWheelZoom={false}
+        style={{ height: "280px", width: "100%" }}
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        <CircleMarker center={[latitude, longitude]} radius={10} pathOptions={{ color: "#0e6b58", fillOpacity: 0.8 }}>
+          <Popup>{label}</Popup>
+        </CircleMarker>
+      </MapContainer>
+    </div>
   );
 }

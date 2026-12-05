@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1c2321;
-  --color-sand: #f6f4ef;
-  --color-line: #e5e0d6;
-  --color-brand: #1f4d45;
-  --color-brand-dark: #163a34;
+  --color-ink: #14201d;
+  --color-sand: #f4f7f6;
+  --color-line: #dde5e2;
+  --color-brand: #0e6b58;
+  --color-brand-dark: #0a4f41;
+  --color-brand-soft: #e6f3ef;
   --color-copper: #a85d30;
 
-  --color-slate-50: #f8f6f2;
-  --color-slate-100: #f0ede6;
-  --color-slate-200: #e5e0d6;
-  --color-slate-300: #d0cabd;
-  --color-slate-400: #9c9689;
-  --color-slate-500: #6e6a60;
-  --color-slate-600: #55524a;
-  --color-slate-700: #3d3b35;
-  --color-slate-800: #292824;
-  --color-slate-900: #1c2321;
+  --color-slate-50: #f6f8f7;
+  --color-slate-100: #eef2f0;
+  --color-slate-200: #dde5e2;
+  --color-slate-300: #c5d0cc;
+  --color-slate-400: #91a19b;
+  --color-slate-500: #637570;
+  --color-slate-600: #4a5b56;
+  --color-slate-700: #34423e;
+  --color-slate-800: #232e2b;
+  --color-slate-900: #14201d;
 
-  --color-indigo-50: #eef4f2;
-  --color-indigo-100: #dbe8e4;
-  --color-indigo-200: #b8d0c9;
-  --color-indigo-300: #8db0a6;
-  --color-indigo-400: #5a8a7d;
-  --color-indigo-500: #2f6558;
-  --color-indigo-600: #1f4d45;
-  --color-indigo-700: #163a34;
+  --color-indigo-50: #e9f4f0;
+  --color-indigo-100: #d2e8e1;
+  --color-indigo-200: #a9d2c7;
+  --color-indigo-300: #78b5a6;
+  --color-indigo-400: #3f9382;
+  --color-indigo-500: #1f7a67;
+  --color-indigo-600: #0e6b58;
+  --color-indigo-700: #0a4f41;
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-dmsans), system-ui, sans-serif;
 }
 
 @layer base {
@@ -38,14 +39,46 @@
     background: var(--color-sand);
     color: var(--color-ink);
     font-family: var(--font-dmsans), system-ui, sans-serif;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2 {
-    font-family: var(--font-fraunces), Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+  h1, h2, h3 {
+    font-family: var(--font-dmsans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
   }
-  ::selection { background: #cfe0da; }
+  p { text-wrap: pretty; }
+  ::selection { background: #cdeae2; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+/* Logged-out pages: keep full-width backgrounds, but centre the content (max 80rem) on wide screens */
+@media (min-width: 1024px) {
+  .public-shell .lg\:px-10 {
+    padding-inline: max(2.5rem, calc((100vw - 80rem) / 2));
+  }
+}
+
+/* Leaflet: match app typography and card style */
+body .leaflet-container {
+  font-family: var(--font-dmsans), system-ui, sans-serif;
+}
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgb(20 32 29 / 0.18);
+}
+.leaflet-container .leaflet-popup-content {
+  margin: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

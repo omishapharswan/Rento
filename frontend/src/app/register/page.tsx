@@ -1,10 +1,14 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import AuthAside from "@/components/AuthAside";
 import { useAuth } from "@/components/AuthProvider";
 import { errorMessage, registerRequest } from "@/lib/auth";
+
+const inputClass =
+  "mt-1.5 h-11 w-full rounded-xl border border-slate-400 bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/20";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -38,66 +42,110 @@ export default function RegisterPage() {
     }
   }
 
-  const inputClass =
-    "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
-
   return (
-    <main className="mx-auto flex max-w-md flex-col px-4 py-12">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
-        <p className="mt-1 text-sm text-slate-500">Rent vehicles or list your own rental shop.</p>
+    <main className="px-4 py-10 sm:py-14">
+      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-white shadow-sm lg:grid-cols-2">
+        <div className="p-6 sm:p-10">
+          <h1 className="text-2xl">Create your account</h1>
+          <p className="mt-1.5 text-sm text-slate-600">Rent vehicles or list your own rental shop.</p>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-          {(["user", "owner"] as const).map((r) => (
+          <div
+            role="group"
+            aria-label="Account type"
+            className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1"
+          >
+            {(["user", "owner"] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRole(r)}
+                aria-pressed={role === r}
+                className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
+                  role === r ? "bg-white text-brand shadow-sm" : "text-slate-600 hover:text-ink"
+                }`}
+              >
+                {r === "user" ? "I want to rent" : "I own a shop"}
+              </button>
+            ))}
+          </div>
+
+          <form onSubmit={onSubmit} className="mt-6 space-y-5">
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="full_name">Full name</label>
+              <input
+                id="full_name"
+                required
+                minLength={2}
+                autoComplete="name"
+                value={form.full_name}
+                onChange={set("full_name")}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={form.email}
+                onChange={set("email")}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="phone">Phone (optional)</label>
+              <input
+                id="phone"
+                type="tel"
+                maxLength={15}
+                autoComplete="tel"
+                value={form.phone}
+                onChange={set("phone")}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                required
+                minLength={8}
+                maxLength={72}
+                autoComplete="new-password"
+                value={form.password}
+                onChange={set("password")}
+                className={inputClass}
+              />
+              <p className="mt-1.5 text-xs text-slate-600">At least 8 characters.</p>
+            </div>
+
+            {error && (
+              <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
             <button
-              key={r}
-              type="button"
-              onClick={() => setRole(r)}
-              className={`rounded-lg py-2 text-sm font-semibold transition ${
-                role === r ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
-              }`}
+              type="submit"
+              disabled={submitting}
+              className="h-11 w-full rounded-xl bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {r === "user" ? "I want to rent" : "I own a shop"}
+              {submitting ? "Creating account..." : "Create account"}
             </button>
-          ))}
+          </form>
+
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-brand hover:underline">
+              Log in
+            </Link>
+          </p>
         </div>
 
-        <form onSubmit={onSubmit} className="mt-5 space-y-4">
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="full_name">Full name</label>
-            <input id="full_name" required minLength={2} value={form.full_name} onChange={set("full_name")} className={inputClass} />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="email">Email</label>
-            <input id="email" type="email" required value={form.email} onChange={set("email")} className={inputClass} />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="phone">Phone (optional)</label>
-            <input id="phone" type="tel" maxLength={15} value={form.phone} onChange={set("phone")} className={inputClass} />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="password">Password</label>
-            <input id="password" type="password" required minLength={8} maxLength={72} value={form.password} onChange={set("password")} className={inputClass} />
-            <p className="mt-1 text-xs text-slate-400">At least 8 characters.</p>
-          </div>
-
-          {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
-          >
-            {submitting ? "Creating account..." : "Create account"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Already have an account?{" "}
-          <Link href="/login" className="font-medium text-indigo-600 hover:underline">
-            Log in
-          </Link>
-        </p>
+        <AuthAside title="Rent a vehicle, or list your own rental shop." />
       </div>
     </main>
   );

@@ -17,17 +17,17 @@ export default function ShopCard({ shop }: { shop: Shop }) {
   return (
     <Link
       href={`/shops/${shop.id}`}
-      className="flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:border-brand hover:shadow-md"
+      className="flex flex-col rounded-2xl border border-line bg-white p-5 transition hover:border-brand hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-lg font-semibold text-ink">{shop.name}</h3>
-          <p className="mt-0.5 truncate text-sm text-slate-500">
+          <h3 className="truncate text-base font-semibold text-ink">{shop.name}</h3>
+          <p className="mt-0.5 truncate text-sm text-slate-600">
             {shop.address}, {shop.city}
           </p>
         </div>
         {shop.isVerified && (
-          <span className="shrink-0 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand">Verified</span>
+          <span className="shrink-0 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand">Verified</span>
         )}
       </div>
 
@@ -47,17 +47,19 @@ export default function ShopCard({ shop }: { shop: Shop }) {
         ))}
       </div>
 
-      <div className="mt-auto flex items-end justify-between border-t border-line pt-5 mt-6">
-        <p className="text-sm text-slate-500">
-          From <span className="text-xl font-semibold text-ink">&#8377;{startingPrice}</span> /day
-        </p>
-        <span
-          className={`rounded-full px-3 py-1 text-xs font-medium ${
-            availableCount > 0 ? "bg-brand/10 text-brand" : "bg-slate-100 text-slate-500"
-          }`}
-        >
-          {availableCount > 0 ? `${availableCount} available` : "Fully booked"}
-        </span>
+      <div className="mt-auto pt-5">
+        <div className="flex items-end justify-between border-t border-line pt-4">
+          <p className="text-sm text-slate-600">
+            From <span className="text-lg font-semibold text-ink">&#8377;{startingPrice}</span> /day
+          </p>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-medium ${
+              availableCount > 0 ? "bg-brand-soft text-brand" : "bg-slate-100 text-slate-600"
+            }`}
+          >
+            {availableCount > 0 ? `${availableCount} available` : "Fully booked"}
+          </span>
+        </div>
       </div>
     </Link>
   );

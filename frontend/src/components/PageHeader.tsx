@@ -11,10 +11,10 @@ export default function PageHeader({
 }) {
   return (
     <section className="border-b border-line bg-white">
-      <div className="flex flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-14">
-        <div>
-          <p className="text-sm font-medium text-brand">{eyebrow}</p>
-          <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+      <div className="flex flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-8">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand">{eyebrow}</p>
+          <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-4xl">{title}</h1>
         </div>
         {children && <div className="shrink-0">{children}</div>}
       </div>

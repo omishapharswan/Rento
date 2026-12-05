@@ -5,12 +5,21 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CtaBand from "@/components/CtaBand";
 import { CATEGORY_OPTIONS, CategoryFilter } from "@/components/CategoryBar";
+import Icon from "@/components/Icon";
 import RecommendedVehicles from "@/components/RecommendedVehicles";
 import ShopCard from "@/components/ShopCard";
 import { getShops } from "@/lib/api";
 import { Shop, VehicleCategory } from "@/types";
 
 const px = "px-4 sm:px-6 lg:px-10";
+
+const bookingSteps = [
+  "Find a shop",
+  "Verify your ID once",
+  "Pick dates and request",
+  "Shop confirms",
+  "Pay and ride",
+];
 
 export default function Home() {
   const router = useRouter();
@@ -78,86 +87,136 @@ export default function Home() {
 
   return (
     <main>
-      <section className={`pb-14 pt-14 lg:pt-20 ${px}`}>
-        <p className="text-sm font-medium text-brand">Vehicle rentals near you</p>
-        <h1 className="mt-3 text-[clamp(2.5rem,6.2vw,6rem)]">
-          <span className="block">Rent the right ride,</span>
-          <span className="block text-brand">right where you are.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-slate-600">
-          Compare prices, vehicle condition and ratings across every shop, then book after a one-time ID check.
-        </p>
+      <section
+        className={`bg-[radial-gradient(60rem_26rem_at_90%_-10%,#d9eee7,transparent_70%)] pb-12 pt-10 sm:pt-14 lg:pt-16 ${px}`}
+      >
+        <div className="grid items-center gap-10 xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-14">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+              <Icon name="pin" className="h-3.5 w-3.5" />
+              Vehicle rentals near you
+            </p>
+            <h1 className="mt-5 text-4xl sm:text-5xl xl:text-[3.5rem]">
+              <span className="block">Rent the right ride,</span>
+              <span className="block text-brand">right where you are.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-slate-600 sm:text-lg">
+              Compare prices, vehicle condition and ratings across every shop, then book after a one-time ID check.
+            </p>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            go();
-          }}
-          className="mt-10 rounded-3xl border border-line bg-white p-3 shadow-sm"
-        >
-          <div className="grid gap-3 lg:grid-cols-[1fr_220px_auto]">
-            <label htmlFor="q" className="sr-only">Shop or vehicle</label>
-            <input
-              id="q"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a shop or vehicle, e.g. Activa, Thar"
-              className="rounded-2xl bg-sand px-5 py-4 text-ink outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-brand/30"
-            />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as CategoryFilter)}
-              aria-label="Category"
-              className="rounded-2xl bg-sand px-5 py-4 text-ink outline-none focus:ring-2 focus:ring-brand/30"
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                go();
+              }}
+              className="mt-8 rounded-2xl border border-line bg-white p-2.5 shadow-sm"
             >
-              {CATEGORY_OPTIONS.map((c) => (
-                <option key={c.value} value={c.value}>{c.label}</option>
+              <div className="grid gap-2.5 md:grid-cols-[1fr_190px_auto]">
+                <div className="relative">
+                  <Icon
+                    name="search"
+                    className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"
+                  />
+                  <label htmlFor="q" className="sr-only">Shop or vehicle</label>
+                  <input
+                    id="q"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search a shop or vehicle, e.g. Activa, Thar"
+                    className="h-12 w-full rounded-xl bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none ring-1 ring-inset ring-line placeholder:text-slate-500 focus:bg-white focus:ring-2 focus:ring-brand"
+                  />
+                </div>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as CategoryFilter)}
+                  aria-label="Category"
+                  className="h-12 rounded-xl bg-slate-50 px-4 text-sm text-ink outline-none ring-1 ring-inset ring-line focus:bg-white focus:ring-2 focus:ring-brand"
+                >
+                  {CATEGORY_OPTIONS.map((c) => (
+                    <option key={c.value} value={c.value}>{c.label}</option>
+                  ))}
+                </select>
+                <button
+                  type="submit"
+                  className="h-12 rounded-xl bg-brand px-8 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                >
+                  Search
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pb-1 pt-3 text-sm">
+                <button
+                  type="button"
+                  onClick={locateAndGo}
+                  disabled={locating}
+                  className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline disabled:opacity-60"
+                >
+                  <Icon name="pin" className="h-4 w-4" />
+                  {locating ? "Locating..." : "Use my location"}
+                </button>
+                {locationError && <p className="text-red-700">{locationError}</p>}
+              </div>
+            </form>
+
+            <dl className="mt-8 grid max-w-xl grid-cols-3 gap-3">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse rounded-xl border border-line bg-white px-4 py-3">
+                  <dt className="mt-0.5 text-xs font-medium text-slate-600">{s.label}</dt>
+                  <dd className="text-2xl font-semibold tabular-nums text-ink">{loading ? "--" : s.value}</dd>
+                </div>
               ))}
-            </select>
-            <button
-              type="submit"
-              className="rounded-2xl bg-brand px-10 py-4 font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              Search
-            </button>
+            </dl>
           </div>
-          <div className="flex flex-wrap items-center gap-4 px-3 pb-2 pt-3 text-sm">
-            <button
-              type="button"
-              onClick={locateAndGo}
-              disabled={locating}
-              className="font-medium text-brand hover:underline disabled:opacity-60"
-            >
-              {locating ? "Locating..." : "Use my location"}
-            </button>
-            {locationError && <p className="text-red-700">{locationError}</p>}
-          </div>
-        </form>
 
-        <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dd className="font-display text-4xl font-medium">{loading ? "--" : s.value}</dd>
-              <dt className="mt-1 text-sm text-slate-500">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
+          <aside
+            aria-label="How booking works"
+            className="hidden rounded-2xl border border-line bg-white p-6 shadow-sm xl:block"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand">How booking works</p>
+            <h2 className="mt-2 text-xl">From search to ride</h2>
+            <ol className="mt-5 space-y-4">
+              {bookingSteps.map((s, i) => (
+                <li key={s} className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm font-medium text-ink">{s}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 border-t border-line pt-4 text-xs text-slate-600">
+              Payments run in test mode in this build.
+            </p>
+            <Link
+              href="/how-it-works"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+            >
+              See the full process
+              <Icon name="arrowRight" className="h-4 w-4" />
+            </Link>
+          </aside>
+        </div>
       </section>
 
-      <section className={`border-t border-line bg-white py-14 ${px}`}>
-        <h2 className="text-3xl sm:text-4xl">Browse by type</h2>
-        <p className="mt-2 text-slate-500">Pick a vehicle type to see the shops that offer it.</p>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <section className={`border-t border-line bg-white py-12 ${px}`}>
+        <h2 className="text-2xl sm:text-3xl">Browse by type</h2>
+        <p className="mt-1.5 text-slate-600">Pick a vehicle type to see the shops that offer it.</p>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORY_OPTIONS.filter((c) => c.value !== "all").map((c) => (
             <Link
               key={c.value}
               href={`/shops?category=${c.value}`}
-              className="rounded-2xl border border-line bg-sand p-6 transition-colors hover:border-brand"
+              className="group flex items-center justify-between rounded-xl border border-line bg-sand p-5 transition-colors hover:border-brand hover:bg-brand-soft"
             >
-              <p className="text-lg font-semibold text-ink">{c.label}</p>
-              <p className="mt-1 text-sm text-slate-500">
-                {loading ? "--" : vehicleCount(c.value as VehicleCategory)} vehicles
-              </p>
+              <div>
+                <p className="text-base font-semibold text-ink">{c.label}</p>
+                <p className="mt-0.5 text-sm text-slate-600">
+                  {loading ? "--" : vehicleCount(c.value as VehicleCategory)} vehicles
+                </p>
+              </div>
+              <Icon
+                name="arrowRight"
+                className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand"
+              />
             </Link>
           ))}
         </div>
@@ -165,11 +224,11 @@ export default function Home() {
 
       <RecommendedVehicles />
 
-      <section className={`border-t border-line py-14 ${px}`}>
+      <section className={`border-t border-line py-12 ${px}`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl">Top rated shops</h2>
-            <p className="mt-2 text-slate-500">Highest rated rental shops first.</p>
+            <h2 className="text-2xl sm:text-3xl">Top rated shops</h2>
+            <p className="mt-1.5 text-slate-600">Highest rated rental shops first.</p>
           </div>
           <Link
             href="/shops"
@@ -180,17 +239,17 @@ export default function Home() {
         </div>
 
         {loading ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-60 animate-pulse rounded-2xl bg-slate-200/70" />
+              <div key={i} className="h-56 animate-pulse rounded-2xl bg-slate-200/70" />
             ))}
           </div>
         ) : top.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
             <p className="text-lg font-semibold">No shops listed yet</p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {top.map((shop) => (
               <ShopCard key={shop.id} shop={shop} />
             ))}

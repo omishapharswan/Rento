@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
+import Icon, { type IconName } from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 
 const steps = [
@@ -30,10 +31,10 @@ const steps = [
   },
 ];
 
-const trust = [
-  { title: "ID-verified renters", text: "Every renter passes a one-time KYC check before booking, so owners know who is renting." },
-  { title: "No double bookings", text: "The database rejects overlapping bookings for the same vehicle, so two renters can never hold the same slot." },
-  { title: "Honest ratings", text: "Reviews are tied to real bookings, and each review is scored for sentiment to keep shop rankings fair." },
+const trust: { icon: IconName; title: string; text: string }[] = [
+  { icon: "idcard", title: "ID-verified renters", text: "Every renter passes a one-time KYC check before booking, so owners know who is renting." },
+  { icon: "calendar", title: "No double bookings", text: "The database rejects overlapping bookings for the same vehicle, so two renters can never hold the same slot." },
+  { icon: "star", title: "Honest ratings", text: "Reviews are tied to real bookings, and each review is scored for sentiment to keep shop rankings fair." },
 ];
 
 const faqs = [
@@ -66,59 +67,67 @@ export default function HowItWorksPage() {
           </>
         }
       >
-        <p className="max-w-sm text-lg text-slate-600">
+        <p className="max-w-md text-base text-slate-600">
           From search to ride in five steps, with ID checks and owner confirmation built in.
         </p>
       </PageHeader>
 
-      <section className="px-4 py-12 sm:px-6 lg:px-10">
-        <div className="grid gap-4">
+      <section className="px-4 py-10 sm:px-6 lg:px-10">
+        <ol className="grid gap-4">
           {steps.map((s, i) => (
-            <div
-              key={s.title}
-              className="grid items-center gap-4 rounded-2xl border border-line bg-white p-6 sm:p-8 lg:grid-cols-12"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 font-display text-xl font-medium text-brand lg:col-span-1">
+            <li key={s.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5 sm:gap-5 sm:p-6">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
                 {i + 1}
               </span>
-              <div className="lg:col-span-4">
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{s.tag}</span>
-                <h2 className="mt-3 text-2xl sm:text-3xl">{s.title}</h2>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h2 className="text-lg sm:text-xl">{s.title}</h2>
+                  <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">{s.tag}</span>
+                </div>
+                <p className="mt-1.5 max-w-3xl text-slate-600">{s.text}</p>
               </div>
-              <p className="text-slate-600 lg:col-span-7">{s.text}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="border-t border-line bg-white px-4 py-14 sm:px-6 lg:px-10">
-        <h2 className="text-3xl sm:text-4xl">Built for trust</h2>
-        <p className="mt-2 text-slate-500">Why renters and owners can rely on the platform.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <section className="border-t border-line bg-white px-4 py-12 sm:px-6 lg:px-10">
+        <h2 className="text-2xl sm:text-3xl">Built for trust</h2>
+        <p className="mt-1.5 text-slate-600">Why renters and owners can rely on the platform.</p>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
           {trust.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-line bg-sand p-7">
-              <h3 className="text-lg font-semibold text-ink">{t.title}</h3>
-              <p className="mt-2 text-slate-600">{t.text}</p>
+            <div key={t.title} className="rounded-2xl border border-line bg-sand p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <Icon name={t.icon} className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-base font-semibold text-ink">{t.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{t.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <section className="px-4 py-12 sm:px-6 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <h2 className="text-3xl sm:text-4xl">Common questions</h2>
+            <h2 className="text-2xl sm:text-3xl">Common questions</h2>
             <Link
               href="/shops"
-              className="mt-6 inline-block rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand"
+              className="mt-5 inline-block rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand"
             >
               Browse shops
             </Link>
           </div>
           <div className="space-y-3 lg:col-span-8">
             {faqs.map((f) => (
-              <details key={f.q} className="rounded-2xl border border-line bg-white px-6 py-4">
-                <summary className="cursor-pointer text-lg font-medium text-ink">{f.q}</summary>
+              <details key={f.q} className="group rounded-xl border border-line bg-white px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <Icon
+                    name="chevronRight"
+                    className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-90"
+                  />
+                </summary>
                 <p className="mt-3 text-slate-600">{f.a}</p>
               </details>
             ))}

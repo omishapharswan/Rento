@@ -1,10 +1,14 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import AuthAside from "@/components/AuthAside";
 import { useAuth } from "@/components/AuthProvider";
 import { errorMessage } from "@/lib/auth";
+
+const inputClass =
+  "mt-1.5 h-11 w-full rounded-xl border border-slate-400 bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/20";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,52 +33,62 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex max-w-md flex-col px-4 py-16">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-        <p className="mt-1 text-sm text-slate-500">Log in to manage your bookings.</p>
+    <main className="px-4 py-10 sm:py-14">
+      <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-white shadow-sm lg:grid-cols-2">
+        <div className="p-6 sm:p-10">
+          <h1 className="text-2xl">Welcome back</h1>
+          <p className="mt-1.5 text-sm text-slate-600">Log in to manage your bookings.</p>
 
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-slate-700" htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            />
-          </div>
+          <form onSubmit={onSubmit} className="mt-7 space-y-5">
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-ink" htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={inputClass}
+              />
+            </div>
 
-          {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+            {error && (
+              <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
-          >
-            {submitting ? "Logging in..." : "Log in"}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="h-11 w-full rounded-xl bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? "Logging in..." : "Log in"}
+            </button>
+          </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
-          New to Rento?{" "}
-          <Link href="/register" className="font-medium text-indigo-600 hover:underline">
-            Create an account
-          </Link>
-        </p>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            New to Rento?{" "}
+            <Link href="/register" className="font-semibold text-brand hover:underline">
+              Create an account
+            </Link>
+          </p>
+        </div>
+
+        <AuthAside title="Book vehicles from rental shops near you." />
       </div>
     </main>
   );

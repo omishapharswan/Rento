@@ -23,7 +23,7 @@ function priceIcon(price: number) {
   return L.divIcon({
     className: "",
     iconSize: [0, 0],
-    html: `<div style="background:#1f4d45;color:#fff;font:600 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;display:inline-block;transform:translate(-50%,-50%)">&#8377;${price}</div>`,
+    html: `<div style="background:#0e6b58;color:#fff;font-weight:600;font-size:12px;line-height:1;font-family:inherit;padding:6px 10px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;display:inline-block;transform:translate(-50%,-50%)">&#8377;${price}</div>`,
   });
 }
 
@@ -50,20 +50,29 @@ export default function ShopsMap({ shops, me }: Props) {
     if (me) p.push([me.lat, me.lng]);
     return p;
   }, [located, me]);
+  const summary = useMemo(() => {
+    const available = located.reduce((n, s) => n + s.vehicles.filter((v) => v.isAvailable).length, 0);
+    const prices = located.map(startingPrice).filter((p) => p > 0);
+    return { available, lowest: prices.length ? Math.min(...prices) : null };
+  }, [located]);
 
   if (located.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
         <p className="text-lg font-semibold">No map locations yet</p>
-        <p className="mt-1 text-slate-500">These shops have no coordinates. Switch back to the list view.</p>
+        <p className="mt-1 text-sm text-slate-600">These shops have no coordinates. Switch back to the list view.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <div className="relative z-0 overflow-hidden rounded-2xl border border-line">
-        <MapContainer center={points[0]} zoom={12} scrollWheelZoom={false} style={{ height: "560px", width: "100%" }}>
+      <div
+        role="region"
+        aria-label="Map of rental shops"
+        className="relative z-0 h-[68vh] min-h-[460px] overflow-hidden rounded-2xl border border-line bg-slate-100"
+      >
+        <MapContainer center={points[0]} zoom={12} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -77,7 +86,7 @@ export default function ShopsMap({ shops, me }: Props) {
                 <Popup>
                   <div className="min-w-[190px]">
                     <div className="text-base font-semibold text-ink">{shop.name}</div>
-                    <div className="mt-0.5 text-sm text-slate-500">
+                    <div className="mt-0.5 text-sm text-slate-600">
                       {shop.address}, {shop.city}
                     </div>
                     <div className="mt-2 text-sm text-slate-700">
@@ -108,8 +117,42 @@ export default function ShopsMap({ shops, me }: Props) {
             </CircleMarker>
           )}
         </MapContainer>
+
+        <div className="pointer-events-none absolute left-3 top-3 z-[1100] w-[calc(100%-1.5rem)] max-w-md sm:left-4 sm:top-4">
+          <div className="pointer-events-auto rounded-2xl border border-line bg-white/95 p-4 shadow-lg backdrop-blur">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">Shops on map</p>
+            <dl className="mt-2 grid grid-cols-3 gap-3">
+              <div className="flex flex-col-reverse">
+                <dt className="text-xs text-slate-600">Shops</dt>
+                <dd className="text-2xl font-semibold tabular-nums text-ink">{located.length}</dd>
+              </div>
+              <div className="flex flex-col-reverse">
+                <dt className="text-xs text-slate-600">Vehicles available</dt>
+                <dd className="text-2xl font-semibold tabular-nums text-ink">{summary.available}</dd>
+              </div>
+              <div className="flex flex-col-reverse">
+                <dt className="text-xs text-slate-600">Lowest per day</dt>
+                <dd className="text-2xl font-semibold tabular-nums text-ink">
+                  {summary.lowest === null ? "--" : <>&#8377;{summary.lowest}</>}
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-slate-600 sm:flex">
+              <span className="inline-flex items-center gap-2">
+                <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">&#8377;</span>
+                Starting price per day
+              </span>
+              {me && (
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-3 w-3 rounded-full bg-copper" />
+                  You are here
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-slate-600">
         {located.length} of {shops.length} shops shown on the map. Prices are the starting price per day.
       </p>
     </div>

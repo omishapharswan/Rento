@@ -27,9 +27,10 @@ export default function CategoryBar({ value, onChange, counts }: Props) {
         return (
           <button
             key={c.value}
+            type="button"
             aria-pressed={active}
             onClick={() => onChange(c.value)}
-            className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-colors ${
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
               active
                 ? "border-brand bg-brand text-white"
                 : "border-line bg-white text-slate-700 hover:border-brand hover:text-brand"
@@ -37,7 +38,7 @@ export default function CategoryBar({ value, onChange, counts }: Props) {
           >
             {c.label}
             {counts && (
-              <span className={`ml-2 text-xs ${active ? "text-white/70" : "text-slate-400"}`}>
+              <span className={`ml-2 text-xs tabular-nums ${active ? "text-white/80" : "text-slate-600"}`}>
                 {counts[c.value] ?? 0}
               </span>
             )}

@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
+import Icon from "@/components/Icon";
 import StarRating from "@/components/StarRating";
 import { errorMessage } from "@/lib/auth";
 import { createReview } from "@/lib/reviews";
@@ -37,22 +38,36 @@ export default function ReviewForm({ bookingId, vehicleName, onClose, onSubmitte
   }
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/50 p-4" onClick={onClose}>
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-start justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Rate your rental</h2>
-            <p className="text-sm text-slate-500">{vehicleName}</p>
+    <div
+      className="fixed inset-0 z-[1000] flex items-end justify-center bg-ink/50 sm:items-center sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="review-title"
+        className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-6 shadow-2xl sm:rounded-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h2 id="review-title" className="text-xl">Rate your rental</h2>
+            <p className="mt-0.5 truncate text-sm text-slate-600">{vehicleName}</p>
           </div>
-          <button onClick={onClose} className="text-2xl leading-none text-slate-400 hover:text-slate-700" aria-label="Close">
-            &times;
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100"
+          >
+            <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={onSubmit} className="mt-5 space-y-4">
+        <form onSubmit={onSubmit} className="mt-5 space-y-5">
           <StarRating value={rating} onChange={setRating} size="lg" />
           <div>
-            <label htmlFor="comment" className="text-sm font-medium text-slate-700">Your review (optional)</label>
+            <label htmlFor="comment" className="text-sm font-medium text-ink">Your review (optional)</label>
             <textarea
               id="comment"
               rows={4}
@@ -60,16 +75,20 @@ export default function ReviewForm({ bookingId, vehicleName, onClose, onSubmitte
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="How was the vehicle, the shop and the pickup?"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
-          {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+          {error && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+            className="h-11 w-full rounded-xl bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Posting..." : "Post review"}
           </button>
