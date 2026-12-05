@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -130,9 +130,9 @@ export default function OwnerDashboardPage() {
             </div>
           </div>
 
-          {activeShop && <DemandForecast key={activeShop.id} shopId={activeShop.id} />}
+          {activeShop && <DemandForecast key={`forecast-${activeShop.id}`} shopId={activeShop.id} />}
 
-          {activeShop && <VehicleManager key={activeShop.id} shop={activeShop} />}
+          {activeShop && <VehicleManager key={`vehicles-${activeShop.id}`} shop={activeShop} />}
 
           <Link href="/owner/shops/new" className="mt-8 inline-block text-sm font-medium text-indigo-600 hover:underline">+ Register another shop</Link>
 

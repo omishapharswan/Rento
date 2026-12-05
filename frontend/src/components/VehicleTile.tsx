@@ -28,7 +28,7 @@ export default function VehicleTile({ v }: { v: TileVehicle }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium capitalize text-slate-600">
-          {v.category}
+          {v.category === "suv" ? "SUV" : v.category}
         </span>
         <span className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ${conditionStyle[v.condition] ?? ""}`}>
           {v.condition.replace("_", " ")}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
@@ -69,7 +69,7 @@ export default function BookingModal({ vehicle, onClose, onBooked }: Props) {
         <div className="flex items-start justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-900">Book {vehicle.name}</h2>
-            <p className="text-sm capitalize text-slate-500">{vehicle.category}</p>
+            <p className="text-sm capitalize text-slate-500">{vehicle.category === "suv" ? "SUV" : vehicle.category}</p>
           </div>
           <button onClick={onClose} className="text-2xl leading-none text-slate-400 hover:text-slate-700" aria-label="Close">
             &times;

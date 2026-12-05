@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -102,7 +102,7 @@ export default function ShopDetailPage() {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="font-semibold text-slate-900">{v.name}</h3>
-                <p className="text-sm capitalize text-slate-500">{v.category}</p>
+                <p className="text-sm capitalize text-slate-500">{v.category === "suv" ? "SUV" : v.category}</p>
               </div>
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${conditionStyle[v.condition]}`}>
                 {v.condition.replace("_", " ")}

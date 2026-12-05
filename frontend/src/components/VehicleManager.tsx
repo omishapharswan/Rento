@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
 import { errorMessage } from "@/lib/auth";
@@ -12,7 +12,7 @@ const inputClass =
   "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
 
 export default function VehicleManager({ shop }: { shop: Shop }) {
-  const [vehicles, setVehicles] = useState<Vehicle[]>(shop.vehicles);
+  const [vehicles, setVehicles] = useState<Vehicle[]>(shop.vehicles.filter((v, i, all) => all.findIndex((x) => x.id === v.id) === i));
   const [error, setError] = useState("");
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState({
@@ -102,7 +102,7 @@ export default function VehicleManager({ shop }: { shop: Shop }) {
               <div>
                 <p className="font-semibold text-slate-900">{v.name}</p>
                 <p className="text-sm text-slate-500">
-                  <span className="capitalize">{v.category}</span> &middot; &#8377;{v.pricePerDay}/day
+                  <span className="capitalize">{v.category === "suv" ? "SUV" : v.category}</span> &middot; &#8377;{v.pricePerDay}/day
                   {v.pricePerHour != null && <> &middot; &#8377;{v.pricePerHour}/hr</>}
                 </p>
               </div>
