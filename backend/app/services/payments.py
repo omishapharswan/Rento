@@ -1,5 +1,6 @@
-﻿import hashlib
+import hashlib
 import hmac
+import uuid
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -9,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 ORDERS_URL = "https://api.razorpay.com/v1/orders"
+MOCK_PREFIX = "order_mock_"
 
 
 class _RazorpayEnv(BaseSettings):
@@ -44,6 +46,14 @@ def create_order(config: RazorpayConfig, amount_paise: int, receipt: str) -> dic
     )
     response.raise_for_status()
     return response.json()
+
+
+def create_mock_order() -> dict:
+    return {"id": f"{MOCK_PREFIX}{uuid.uuid4().hex[:14]}"}
+
+
+def is_mock_order(order_id: str) -> bool:
+    return order_id.startswith(MOCK_PREFIX)
 
 
 def compute_signature(order_id: str, payment_id: str, secret: str) -> str:

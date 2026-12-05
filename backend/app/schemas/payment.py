@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 
 from pydantic import Field
 
@@ -15,6 +15,7 @@ class OrderOut(CamelModel):
     currency: str
     key_id: str
     booking_id: uuid.UUID
+    mock: bool = False
 
 
 class PaymentVerify(CamelModel):

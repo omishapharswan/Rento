@@ -1,4 +1,4 @@
-﻿import { api } from "@/lib/api";
+import { api } from "@/lib/api";
 
 export interface RazorpaySuccess {
   razorpay_order_id: string;
@@ -30,6 +30,7 @@ export interface Order {
   amount: number;
   currency: string;
   keyId: string;
+  mock?: boolean;
   bookingId: string;
 }
 

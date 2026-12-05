@@ -1,6 +1,6 @@
-﻿$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User") + ";C:\Program Files\Git\cmd;C:\Program Files\nodejs"
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User") + ";C:\Program Files\Git\cmd;C:\Program Files\nodejs"
 $ErrorActionPreference = "Continue"
-$root = "D:\Rento"
+$root = "D:\omiii\Rento"
 $backend = "$root\backend"
 $py = "$backend\.venv\Scripts\python.exe"
 

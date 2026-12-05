@@ -20,13 +20,24 @@ export default function PayButton({ booking, onPaid, onError }: Props) {
     onError("");
     setBusy(true);
     try {
+      const order = await createOrder(booking.id);
+      if (order.mock) {
+        await verifyPayment({
+          razorpay_order_id: order.orderId,
+          razorpay_payment_id: `pay_mock_${Date.now()}`,
+          razorpay_signature: "mock_signature",
+        });
+        onPaid();
+        setBusy(false);
+        return;
+      }
       const loaded = await loadCheckoutScript();
       if (!loaded || !window.Razorpay) {
         onError("Could not load the payment window. Check your connection and try again.");
         setBusy(false);
         return;
       }
-      const order = await createOrder(booking.id);
+      // order is created before the checkout script loads
       const checkout = new window.Razorpay({
         key: order.keyId,
         amount: order.amount,
@@ -61,7 +72,7 @@ export default function PayButton({ booking, onPaid, onError }: Props) {
       disabled={busy}
       className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
     >
-      {busy ? "Processing..." : "Pay now"}
+      {busy ? "Processing..." : "Pay now (test)"}
     </button>
   );
 }
