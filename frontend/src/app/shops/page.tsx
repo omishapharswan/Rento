@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import CategoryBar, { CATEGORY_OPTIONS, CategoryFilter } from "@/components/CategoryBar";
@@ -7,6 +8,11 @@ import PageHeader from "@/components/PageHeader";
 import ShopCard from "@/components/ShopCard";
 import { getShops } from "@/lib/api";
 import { Shop } from "@/types";
+
+const ShopsMap = dynamic(() => import("@/components/ShopsMap"), {
+  ssr: false,
+  loading: () => <div className="h-[560px] animate-pulse rounded-2xl bg-slate-200/70" />,
+});
 
 const VALID = CATEGORY_OPTIONS.map((c) => c.value);
 
@@ -27,6 +33,7 @@ function ShopsView() {
   });
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState("");
+  const [view, setView] = useState<"list" | "map">("list");
 
   useEffect(() => {
     let active = true;
@@ -134,30 +141,55 @@ function ShopsView() {
             <h2 className="text-2xl sm:text-3xl">{loading ? "Searching..." : `${visible.length} shops listed`}</h2>
             <p className="mt-1 text-sm text-slate-500">{coords ? "Nearest first" : "Highest rated first"}</p>
           </div>
-          {filtered && (
-            <button
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-                setCoords(null);
-              }}
-              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand"
-            >
-              Reset filters
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <div role="group" aria-label="Result view" className="grid grid-cols-2 gap-1 rounded-full border border-line bg-white p-1">
+              {(["list", "map"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  className={`rounded-full px-5 py-1.5 text-sm font-medium capitalize transition-colors ${
+                    view === v ? "bg-brand text-white" : "text-slate-700 hover:text-brand"
+                  }`}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+            {filtered && (
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setCategory("all");
+                  setCoords(null);
+                }}
+                className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
         </div>
 
         {loading ? (
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-60 animate-pulse rounded-2xl bg-slate-200/70" />
-            ))}
-          </div>
+          view === "map" ? (
+            <div className="mt-6 h-[560px] animate-pulse rounded-2xl bg-slate-200/70" />
+          ) : (
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-60 animate-pulse rounded-2xl bg-slate-200/70" />
+              ))}
+            </div>
+          )
         ) : visible.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
             <p className="text-lg font-semibold">No shops match</p>
             <p className="mt-1 text-slate-500">Try a different vehicle, category or reset the filters.</p>
+          </div>
+        ) : view === "map" ? (
+          <div className="mt-6">
+            <ShopsMap shops={visible} me={coords} />
           </div>
         ) : (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
