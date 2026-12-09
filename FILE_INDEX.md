@@ -1,162 +1,50 @@
 # File Index
 
-- README.md: project overview
-- PROJECT_NOTES.md: decisions and architecture notes
-- REQUIREMENTS.md: feature tracking
-- FILE_INDEX.md: list of files and their purpose
-- DEVELOPMENT_LOG.md: completed and pending work
-- .gitignore: files excluded from Git
-- backend/schema.sql: PostgreSQL + PostGIS database schema (tables, enums, indexes, double-booking constraint)
-- backend/requirements.txt: Python dependencies for backend and ML
-- backend/app/main.py: FastAPI entry point with CORS and /health
-- backend/app/core/config.py: environment settings
-- backend/app/core/database.py: SQLAlchemy engine and session
-- backend/.env.example: template for backend/.env (never commit .env)
-- frontend/src/types/index.ts: Shop and Vehicle types
-- frontend/src/lib/mockData.ts: sample shops until backend is ready
-- frontend/src/lib/api.ts: axios client and getShops()
-- frontend/src/components/ShopCard.tsx: shop card component
-- frontend/src/app/page.tsx: home page with search and filter
-- backend/app/models/user.py: User SQLAlchemy model
-- backend/app/core/security.py: bcrypt hashing and JWT helpers
-- backend/app/schemas/user.py: register, user and token schemas
-- backend/app/api/deps.py: current-user and role dependencies
-- backend/app/api/auth.py: /auth/register, /auth/login, /auth/me
-- backend/app/models/shop.py: Shop and Vehicle SQLAlchemy models
-- backend/app/schemas/shop.py: shop and vehicle schemas (camelCase output)
-- backend/app/api/shops.py: GET /shops (nearby, search, category), GET /shops/{id}, POST /shops, POST /shops/{id}/vehicles
-- backend/seed_demo.py: demo owner, 3 Goa shops and vehicles
-- frontend/src/types/index.ts: updated with lat/lng and vehicle fields
-- frontend/src/lib/api.ts: updated with getShops(query) and getShop(id)
-- frontend/src/components/ShopCard.tsx: updated with link to shop detail
-- frontend/src/components/ShopMap.tsx: Leaflet map for a shop
-- frontend/src/app/shops/[id]/page.tsx: shop detail page with map and vehicles
-- backend/app/models/booking.py: Booking model
-- backend/app/schemas/booking.py: booking create, decision and output schemas
-- backend/app/services/pricing.py: rental price calculation
-- backend/app/api/bookings.py: create, list mine, list shop, cancel, accept/reject
-- backend/tests/test_pricing.py: pricing unit tests
-- frontend/src/app/globals.css: global styles and theme
-- frontend/src/app/layout.tsx: root layout with navbar and footer
-- frontend/src/components/Navbar.tsx: sticky top navigation
-- frontend/src/components/Footer.tsx: site footer
-- frontend/src/components/ShopCard.tsx: redesigned shop card
-- frontend/src/app/page.tsx: redesigned home page (hero, search, location, filters, how it works)
-- frontend/src/lib/auth.ts: token storage, axios auth interceptor, login/register/me requests
-- frontend/src/lib/bookings.ts: booking API client (list mine, cancel, create)
-- frontend/src/components/AuthProvider.tsx: auth context (user, login, logout)
-- frontend/src/components/Navbar.tsx: updated, auth-aware
-- frontend/src/app/layout.tsx: updated, wraps app in AuthProvider
-- frontend/src/app/login/page.tsx: login page
-- frontend/src/app/register/page.tsx: register page (renter or owner)
-- frontend/src/app/bookings/page.tsx: my bookings with cancel
-- backend/app/api/owner.py: GET /owner/shops (shops owned by current user)
-- backend/app/main.py: updated, includes owner router
-- frontend/src/lib/owner.ts: owner API client (my shops, shop bookings, accept/reject)
-- frontend/src/components/BookingModal.tsx: date selection, price estimate, booking request
-- frontend/src/app/shops/[id]/page.tsx: updated, Book button opens booking modal
-- frontend/src/app/owner/page.tsx: owner dashboard with stats and accept/reject
-- frontend/src/components/Navbar.tsx: updated, Dashboard link for owners
-- backend/app/schemas/vehicle.py: VehicleUpdate schema
-- backend/app/api/vehicles.py: PATCH and DELETE /vehicles/{id} (owner only)
-- backend/app/main.py: updated, includes vehicles router
-- frontend/src/lib/owner.ts: updated, createShop, addVehicle, updateVehicle, deleteVehicle
-- frontend/src/app/owner/shops/new/page.tsx: shop registration form
-- frontend/src/components/VehicleManager.tsx: add, edit condition/availability, delete vehicles
-- frontend/src/app/owner/page.tsx: updated, vehicle manager and register shop links
-- backend/app/ml/sentiment.py: review sentiment (trained model if present, lexicon fallback)
-- backend/app/models/review.py: Review model
-- backend/app/schemas/review.py: review create and output schemas
-- backend/app/api/reviews.py: POST /reviews (sentiment + shop rating recompute), GET /reviews/shop/{id}
-- backend/app/main.py: updated, includes reviews router
-- backend/tests/test_sentiment.py: sentiment unit tests
-- backend/check_db.py: database connection and PostGIS check
-- ml/training/generate_reviews.py: synthetic review dataset generator (SYNTHETIC data)
-- ml/training/train_sentiment.py: TF-IDF + Logistic Regression training, saves ml/models/sentiment.joblib
-- frontend/src/lib/reviews.ts: review API client
-- frontend/src/components/StarRating.tsx: star display and input
-- frontend/src/components/ReviewForm.tsx: review modal (rating + comment)
-- frontend/src/components/ReviewList.tsx: shop review list with sentiment badge
-- frontend/src/app/bookings/page.tsx: updated, Review button and review modal
-- frontend/src/app/shops/[id]/page.tsx: updated, reviews section
-- backend/app/models/kyc.py: KycVerification model (status + provider reference only)
-- backend/app/services/kyc.py: KYC provider interface, mock sandbox provider, is_kyc_verified
-- backend/app/schemas/kyc.py: KYC confirm and status schemas
-- backend/app/api/kyc.py: GET /kyc/status, POST /kyc/start, POST /kyc/confirm
-- backend/app/main.py: updated, includes kyc router
-- backend/app/api/bookings.py: updated, booking requires verified KYC
-- backend/tests/test_kyc.py: mock KYC provider tests
-- frontend/src/lib/kyc.ts: KYC API client
-- frontend/src/app/kyc/page.tsx: identity verification page
-- frontend/src/components/BookingModal.tsx: updated, link to /kyc on KYC error
-- frontend/src/components/Navbar.tsx: updated, Verify ID link
-- backend/app/models/payment.py: Payment model (Razorpay order, payment id, signature, status)
-- backend/app/schemas/payment.py: order create/out, verify, payment out schemas
-- backend/app/services/payments.py: Razorpay config, order creation via REST, HMAC signature verification, paise conversion
-- backend/app/api/payments.py: POST /payments/order, POST /payments/verify, GET /payments/paid
-- backend/app/main.py: updated, includes payments router
-- backend/app/api/bookings.py: updated, paid bookings cannot be cancelled online
-- backend/tests/test_payments.py: signature and paise conversion tests
-- backend/.env.example: updated, Razorpay test key placeholders
-- frontend/src/lib/payments.ts: payments API client and Razorpay checkout loader
-- frontend/src/components/PayButton.tsx: Razorpay checkout button
-- frontend/src/app/bookings/page.tsx: updated, Pay now button and Paid badge
-- backend/app/services/ranking.py: Bayesian-average rating + sentiment + cancellation-rate shop ranking (pure functions)
-- backend/app/schemas/ml.py: ShopRankOut and SuspiciousBookingOut schemas
-- backend/app/api/ranking.py: GET /ranking/shops (ranked shops, optional nearby filter)
-- backend/app/ml/anomaly.py: suspicious booking scoring (Isolation Forest if trained, rules fallback)
-- backend/app/api/admin.py: GET /admin/suspicious-bookings (admin only)
-- backend/app/main.py: updated, includes ranking and admin routers
-- backend/tests/test_ranking.py: ranking unit tests
-- backend/tests/test_anomaly.py: anomaly scoring unit tests
-- ml/training/generate_bookings.py: synthetic booking dataset generator (SYNTHETIC data, injected anomalies)
-- ml/training/train_anomaly.py: Isolation Forest training, saves ml/models/anomaly.joblib
-- backend/app/services/recommender.py: hybrid recommender (content similarity + log-scaled popularity), pure functions
-- backend/app/schemas/recommend.py: RecommendedVehicleOut schema
-- backend/app/api/recommendations.py: GET /recommendations/popular, /similar/{vehicle_id}, /for-me
-- backend/app/main.py: updated, includes recommendations router
-- backend/tests/test_recommender.py: recommender unit tests
-- frontend/src/lib/recommendations.ts: recommendations API client
-- frontend/src/components/RecommendedVehicles.tsx: Picked for you / Most booked vehicles section
-- frontend/src/app/page.tsx: updated, recommendations section on home page
-- ml/training/generate_demand.py: synthetic daily demand generator per category (SYNTHETIC data, seasonality + Poisson noise)
-- ml/training/train_demand.py: Gradient Boosting demand forecaster, time-based holdout, saves ml/models/demand.joblib
-- backend/app/ml/demand.py: demand forecast (trained model if present, seasonal rules fallback)
-- backend/app/schemas/forecast.py: DemandPointOut schema
-- backend/app/api/forecast.py: GET /forecast/demand, GET /forecast/shop/{shop_id} (owner/admin)
-- backend/app/main.py: updated, includes forecast router
-- backend/tests/test_demand.py: demand forecast unit tests
-- frontend/src/lib/forecast.ts: forecast API client
-- frontend/src/components/DemandForecast.tsx: 14-day demand outlook chart
-- frontend/src/app/owner/page.tsx: updated, demand outlook section
-- backend/app/schemas/ml.py: updated, explicit userBookings24h alias
-- backend/seed_demo.py: updated, demo owner email changed to a valid domain
-- backend/tests/test_schemas.py: schema validation and camelCase contract tests
-- frontend/src/lib/admin.ts: admin API client (suspicious bookings)
-- frontend/src/app/admin/page.tsx: admin booking risk review page
-- frontend/src/components/Navbar.tsx: updated, Admin link for admins
-- scripts/train_all.py: generates all synthetic data and trains all ML models
-- .github/workflows/ci.yml: CI (backend pytest and import check, frontend type check)
-- render.yaml: Render blueprint for the backend
-- docs/ML_REPORT.md: ML methods, synthetic data statement, limitations
-- docs/DEPLOYMENT.md: Supabase, Render and Vercel deployment steps
+## Root
+- README.md: overview, demo accounts, how to run, AI key setup
+- REQUIREMENTS.md, PROJECT_NOTES.md, DEVELOPMENT_LOG.md: feature tracking, decisions, work log
+- render.yaml: Render blueprint for the API
+- .gitignore: secrets, build output and local tooling stay out of Git
 
-## Supabase setup
-- scripts/write_env.py - writes backend/.env from prompts
-- scripts/setup_db.ps1 - env, connection check, schema check, seed
-- backend/check_schema.py - verifies tables/extensions, dumps columns and enums
-- backend/tests/test_env_tools.py - tests for write_env.py
-- docs/SUPABASE_SETUP.md - setup steps
+## supabase/
+- config.toml: Supabase CLI project config
+- migrations/20261201000000_baseline.sql: tables, enums, PostGIS, double-booking exclusion constraint, payments columns
+- migrations/20261209000000_marketplace_upgrade.sql: shop status and KYC fields, vehicle photos and location, role_chosen, indexes, RLS on every table, is_admin(), admin_dashboard / admin_activity functions, storage buckets
+- migrations/20261209010000_dashboard_window_bounds.sql: every dashboard aggregate uses the same time window
 
-## Smoke test
-- backend/tests/test_smoke_db.py - end-to-end booking flow against the database
-- backend/tests/smoke_helpers.py - test helpers
-- backend/cleanup_smoke_data.py - removes smoke test rows
-- backend/dump_contract.py - writes docs/API_CONTRACT.txt
-- scripts/run_smoke.ps1 - runs the smoke test
-- docs/TESTING.md - how to test
+## backend/
+- app/main.py: FastAPI app, CORS, routers, /health
+- app/core/: config (env settings), database (engine/session), security (bcrypt + JWT)
+- app/models/: SQLAlchemy models (user, shop + vehicle, booking, kyc, payment, review)
+- app/schemas/: Pydantic request/response models (camelCase JSON)
+- app/api/auth.py: register, login, me, role choice
+- app/api/shops.py, vehicles.py: public browsing, search and filters, owner vehicle CRUD, photo upload
+- app/api/bookings.py: create, cancel, owner accept / decline / complete
+- app/api/owner.py: owner shop, bookings and earnings stats
+- app/api/admin.py: dashboard, activity, insights, shop approval, bookings, suspicious bookings
+- app/api/ai.py: smart search endpoint
+- app/api/kyc.py, payments.py, reviews.py, recommendations.py, ranking.py, forecast.py: supporting features
+- app/services/: pricing, ranking, recommender, KYC provider, storage (Supabase), llm client, smart_search parser, insights summary, cache, cities
+- app/ml/: anomaly, demand and sentiment models
+- seed_demo.py: idempotent demo data (accounts, shops, vehicles, 90 days of bookings, payments, reviews)
+- check_db.py, check_schema.py, dump_contract.py, cleanup_smoke_data.py: maintenance scripts
+- tests/: pytest suite (unit, API and DB smoke tests)
+- .env.example: backend env template
 
-## Schema fixes
-- backend/migrations/001_payments_columns.sql - adds payments.razorpay_signature and currency
-- backend/apply_migration.py - runs a migration file
-- backend/tests/test_models_match_db.py - compares models with the live database
+## frontend/
+- src/app/(public)/: landing page, login, signup
+- src/app/welcome/, onboarding/shop/: role choice and shop onboarding
+- src/app/(app)/vehicles, shops, bookings, kyc: renter pages
+- src/app/(app)/owner/: owner overview, fleet manager, bookings
+- src/app/(app)/admin/: analytics overview, shops, bookings, risk review
+- src/app/layout.tsx, providers.tsx, error.tsx, global-error.tsx, not-found.tsx: app shell, React Query, toasts, error pages
+- src/components/ui/: buttons, fields, modal, badges, skeletons, toggle, counters
+- src/components/layout/: app shell (sidebar, top bar, mobile tabs), public navbar, range picker
+- src/components/landing, vehicles, booking, owner, admin: feature components and charts
+- src/lib/: api client, auth context, React Query hooks, types, formatters, demo constants
+- .env.example: NEXT_PUBLIC_API_URL template
+
+## docs/, ml/, scripts/
+- docs/: deployment, Supabase setup, testing, ML report, API contract and DB schema dumps
+- ml/: training scripts and synthetic datasets
+- scripts/: setup_db.ps1, run_smoke.ps1, train_all.py, write_env.py

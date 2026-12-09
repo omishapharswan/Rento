@@ -1,12 +1,35 @@
+# Secrets and local env
 .env
 .env.*
+!.env.example
+backend/.env
+
+# Local tooling and editor config
+CLAUDE.md
+.claude/
+.mcp.json
+
+# Logs
+*.log
+
+# Dependencies and build output
 node_modules/
 .next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Python
 .venv/
 __pycache__/
 *.pyc
-*.log
+.pytest_cache/
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches
+
+# ML raw data
 ml/data/raw/*
 !ml/data/raw/.gitkeep
-
-backend/.env

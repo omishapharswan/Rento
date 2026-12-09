@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query
 from geoalchemy2 import Geography
 from sqlalchemy import cast, func, null, select
 from sqlalchemy.orm import Session
@@ -28,7 +28,7 @@ def ranked_shops(
         stmt = select(Shop, _lat, _lng, dist).where(func.ST_DWithin(Shop.location, point, radius_km * 1000))
     else:
         stmt = select(Shop, _lat, _lng, null())
-    rows = db.execute(stmt).all()
+    rows = db.execute(stmt.where(Shop.status == "approved")).all()
     if not rows:
         return []
 

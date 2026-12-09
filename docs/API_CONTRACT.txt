@@ -12,6 +12,8 @@ POST /auth/login
     client_id
     client_secret
 GET /auth/me
+POST /auth/role
+    role (required)
 GET /kyc/status
 POST /kyc/start
 POST /kyc/confirm
@@ -19,12 +21,16 @@ POST /kyc/confirm
 GET /shops
 POST /shops
     name (required)
+    ownerName
     description
     address (required)
     city (required)
-    latitude (required)
-    longitude (required)
+    latitude
+    longitude
     phone
+    idNumber
+    licenceNumber
+    gstNumber
 GET /shops/{shop_id}
 POST /shops/{shop_id}/vehicles
     name (required)
@@ -35,24 +41,35 @@ POST /shops/{shop_id}/vehicles
     pricePerHour
     pricePerDay (required)
     condition
+    isAvailable
+    imageUrl
+    location
     specs
 GET /ranking/shops
 GET /recommendations/popular
 GET /recommendations/similar/{vehicle_id}
 GET /recommendations/for-me
+GET /vehicles
+GET /vehicles/cities
+POST /vehicles/upload-image
+    file (required)
+GET /vehicles/{vehicle_id}
 PATCH /vehicles/{vehicle_id}
     name
+    brand
+    category
     pricePerDay
     pricePerHour
     condition
     isAvailable
+    imageUrl
+    location
 DELETE /vehicles/{vehicle_id}
 POST /bookings
     vehicleId (required)
     startTime (required)
     endTime (required)
 GET /bookings/me
-GET /bookings/shop/{shop_id}
 POST /bookings/{booking_id}/cancel
 POST /bookings/{booking_id}/decision
     action (required)
@@ -64,6 +81,21 @@ POST /payments/verify
     razorpaySignature (required)
 GET /payments/paid
 GET /owner/shops
+POST /owner/vehicles
+    name (required)
+    brand
+    model
+    category (required)
+    modelYear
+    pricePerHour
+    pricePerDay (required)
+    condition
+    isAvailable
+    imageUrl
+    location
+    specs
+GET /owner/bookings
+GET /owner/stats
 POST /reviews
     bookingId (required)
     rating (required)
@@ -72,4 +104,13 @@ GET /reviews/shop/{shop_id}
 GET /forecast/demand
 GET /forecast/shop/{shop_id}
 GET /admin/suspicious-bookings
+GET /admin/dashboard
+GET /admin/activity
+GET /admin/insights
+GET /admin/shops
+PATCH /admin/shops/{shop_id}/status
+    status (required)
+GET /admin/bookings
+POST /ai/smart-search
+    query (required)
 GET /health

@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #14201d;
-  --color-sand: #f4f7f6;
-  --color-line: #dde5e2;
+  --color-ink: #0f1a17;
+  --color-sand: #f6f8f7;
+  --color-line: #e2e8e5;
   --color-brand: #0e6b58;
   --color-brand-dark: #0a4f41;
   --color-brand-soft: #e6f3ef;
-  --color-copper: #a85d30;
+  --color-brand-50: #f1f8f5;
+  --color-brand-100: #d7ece4;
+  --color-brand-200: #acd8c8;
+  --color-brand-400: #3f9382;
+  --color-mint: #5fd3b0;
+  --color-copper: #b4632f;
+  --color-copper-soft: #fbefe6;
 
   --color-slate-50: #f6f8f7;
   --color-slate-100: #eef2f0;
@@ -20,65 +26,105 @@
   --color-slate-800: #232e2b;
   --color-slate-900: #14201d;
 
-  --color-indigo-50: #e9f4f0;
-  --color-indigo-100: #d2e8e1;
-  --color-indigo-200: #a9d2c7;
-  --color-indigo-300: #78b5a6;
-  --color-indigo-400: #3f9382;
-  --color-indigo-500: #1f7a67;
-  --color-indigo-600: #0e6b58;
-  --color-indigo-700: #0a4f41;
+  --shadow-card: 0 1px 2px rgb(15 26 23 / 0.04), 0 2px 8px -2px rgb(15 26 23 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(15 26 23 / 0.04), 0 18px 36px -12px rgb(15 26 23 / 0.18);
+  --shadow-glow: 0 10px 30px -10px rgb(14 107 88 / 0.55);
+
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
 }
 
 @theme inline {
-  --font-display: var(--font-dmsans), system-ui, sans-serif;
+  --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
   body {
     background: var(--color-sand);
     color: var(--color-ink);
-    font-family: var(--font-dmsans), system-ui, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
-  h1, h2, h3 {
-    font-family: var(--font-dmsans), system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+  h1, h2, h3, h4 {
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
   ::selection { background: #cdeae2; }
-  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+  input, select, textarea { font-size: 16px; }
+  @media (min-width: 640px) {
+    input, select, textarea { font-size: 14px; }
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
 }
 
-/* Logged-out pages: keep full-width backgrounds, but centre the content (max 80rem) on wide screens */
-@media (min-width: 1024px) {
-  .public-shell .lg\:px-10 {
-    padding-inline: max(2.5rem, calc((100vw - 80rem) / 2));
-  }
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) { padding-inline: 1.5rem; }
+  @media (min-width: 1024px) { padding-inline: 2rem; }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, #e9eeec 25%, #f4f7f6 50%, #e9eeec 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.75rem;
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
 /* Leaflet: match app typography and card style */
-body .leaflet-container {
-  font-family: var(--font-dmsans), system-ui, sans-serif;
-}
+body .leaflet-container { font-family: var(--font-sans); }
 .leaflet-container .leaflet-popup-content-wrapper {
   border-radius: 1rem;
   box-shadow: 0 8px 24px rgb(20 32 29 / 0.18);
 }
-.leaflet-container .leaflet-popup-content {
-  margin: 0.875rem 1rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
+.leaflet-container .leaflet-popup-content { margin: 0.875rem 1rem; font-size: 0.875rem; line-height: 1.4; }
+
+/* Recharts: no focus outline box around the SVG surface */
+.recharts-wrapper *:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, ::before, ::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

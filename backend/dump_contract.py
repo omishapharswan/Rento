@@ -1,4 +1,4 @@
-﻿"""Write request body fields for every endpoint to docs/API_CONTRACT.txt."""
+"""Write request body fields for every endpoint to docs/API_CONTRACT.txt."""
 from pathlib import Path
 
 from app.main import app

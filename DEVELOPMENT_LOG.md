@@ -37,3 +37,10 @@
 
 ## 2026-12-03
 - Fixed KYC, payment and review model mismatches (test result not yet confirmed).
+
+## 2026-12-09
+- Schema moved to supabase/migrations (baseline, marketplace upgrade, dashboard window fix); RLS on all tables, admin analytics as SQL functions, storage buckets.
+- Shop approval flow (pending / approved / suspended), role choice after signup, shop onboarding with demo autofill.
+- Frontend rebuilt: landing page, auth with demo logins, renter, owner and admin portals, React Query caching, skeletons, toasts, mobile tab bar.
+- Smart search and admin insights with an optional LLM key and rule-based fallback.
+- Demo seed: 10 shops, 40 vehicles, ~280 bookings over 90 days. Lint, typecheck, build and 102 backend tests pass.

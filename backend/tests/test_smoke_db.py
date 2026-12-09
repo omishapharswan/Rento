@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from sqlalchemy import text
@@ -32,6 +32,12 @@ def end_rental(booking_id):
         db.commit()
 
 
+def approve_shop(shop_id):
+    with SessionLocal() as db:
+        db.execute(text("update shops set status = 'approved' where id = :id"), {"id": shop_id})
+        db.commit()
+
+
 def test_booking_flow(client):
     owner = register_and_login(client, "owner")
     renter = register_and_login(client, "user")
@@ -42,6 +48,10 @@ def test_booking_flow(client):
     vehicle = expect(client.post(f"/shops/{shop['id']}/vehicles", headers=owner, json={
         "name": "Smoke Scooter", "category": "scooter",
         "pricePerDay": 400, "condition": "good"}), 200, 201).json()
+
+    assert client.get(f"/vehicles/{vehicle['id']}").status_code == 404  # hidden until approved
+    approve_shop(shop["id"])
+    assert client.get(f"/vehicles/{vehicle['id']}").status_code == 200
 
     start = datetime.now(timezone.utc) + timedelta(days=7)
     booking_body = {
@@ -61,9 +71,25 @@ def test_booking_flow(client):
     accepted = expect(client.post(f"/bookings/{booking['id']}/decision", headers=owner,
                                   json={"action": "accept"}), 200).json()
     assert accepted["status"] == "confirmed"
+    assert accepted["renterName"] == "Smoke user"
 
     review_body = {"bookingId": booking["id"], "rating": 5, "comment": "Great ride"}
     expect_refused(client.post("/reviews", headers=renter, json=review_body))
 
     end_rental(booking["id"])
     expect(client.post("/reviews", headers=renter, json=review_body), 200, 201)
+
+    completed = expect(client.post(f"/bookings/{booking['id']}/decision", headers=owner,
+                                   json={"action": "complete"}), 200).json()
+    assert completed["status"] == "completed" and completed["isReviewed"]
+
+
+def test_new_signup_must_choose_role(client):
+    email = "smoke.norole.%s@rento-demo.com" % datetime.now().strftime("%H%M%S%f")
+    expect(client.post("/auth/register", json={"full_name": "No Role", "email": email, "password": "SmokeTest123"}), 201)
+    token = client.post("/auth/login", data={"username": email, "password": "SmokeTest123"}).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    assert client.get("/auth/me", headers=headers).json()["role_chosen"] is False
+    chosen = expect(client.post("/auth/role", headers=headers, json={"role": "owner"}), 200).json()
+    assert chosen["role"] == "owner" and chosen["role_chosen"] is True
+    expect(client.post("/auth/role", headers=headers, json={"role": "user"}), 409)

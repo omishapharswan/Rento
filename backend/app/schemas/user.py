@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime
 from typing import Literal
 
@@ -10,7 +10,11 @@ class UserRegister(BaseModel):
     email: EmailStr
     phone: str | None = Field(default=None, max_length=15)
     password: str = Field(min_length=8, max_length=72)
-    role: Literal["user", "owner"] = "user"
+    role: Literal["user", "owner"] | None = None
+
+
+class RoleChoice(BaseModel):
+    role: Literal["user", "owner"]
 
 
 class UserOut(BaseModel):
@@ -21,6 +25,7 @@ class UserOut(BaseModel):
     email: EmailStr
     phone: str | None
     role: str
+    role_chosen: bool
     is_active: bool
     created_at: datetime
 

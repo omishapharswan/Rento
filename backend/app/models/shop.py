@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime
 from decimal import Decimal
 
@@ -11,6 +11,7 @@ from app.core.database import Base
 
 vehicle_category_enum = ENUM("bicycle", "scooter", "bike", "car", "suv", name="vehicle_category", create_type=False)
 vehicle_condition_enum = ENUM("excellent", "good", "fair", "needs_service", name="vehicle_condition", create_type=False)
+shop_status_enum = ENUM("pending", "approved", "suspended", name="shop_status", create_type=False)
 
 
 class Shop(Base):
@@ -25,6 +26,11 @@ class Shop(Base):
     location = mapped_column(Geography(geometry_type="POINT", srid=4326, spatial_index=False), nullable=False)
     phone: Mapped[str | None] = mapped_column(String(15), nullable=True)
     is_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(shop_status_enum, nullable=False, default="pending")
+    owner_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    kyc_id_last4: Mapped[str | None] = mapped_column(String(4), nullable=True)
+    licence_number: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    gst_number: Mapped[str | None] = mapped_column(String(20), nullable=True)
     avg_rating: Mapped[Decimal] = mapped_column(Numeric(3, 2), nullable=False, default=0)
     review_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
@@ -47,6 +53,8 @@ class Vehicle(Base):
     condition: Mapped[str] = mapped_column(vehicle_condition_enum, nullable=False, default="good")
     is_available: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     specs: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    image_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    location: Mapped[str | None] = mapped_column(String(160), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     shop: Mapped["Shop"] = relationship(back_populates="vehicles")

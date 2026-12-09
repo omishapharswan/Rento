@@ -1,4 +1,4 @@
-﻿"""Verify the live schema and dump columns/enums (no data, no secrets)."""
+"""Verify the live schema and dump columns/enums (no data, no secrets)."""
 import sys
 from pathlib import Path
 
@@ -10,7 +10,7 @@ OUTPUT = BACKEND.parent / "docs" / "DB_ACTUAL_SCHEMA.txt"
 TABLES = {"users", "kyc_verifications", "shops", "vehicles", "vehicle_images",
           "bookings", "payments", "reviews"}
 EXTENSIONS = {"postgis", "btree_gist", "pgcrypto"}
-DEMO_EMAIL = "demo.owner@rento-demo.com"
+DEMO_EMAIL = "demo.shop@rento.demo"
 
 
 def main() -> int:

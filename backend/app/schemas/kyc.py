@@ -1,10 +1,10 @@
-﻿from typing import Literal
+from typing import Literal
 
 from pydantic import Field
 
 from app.schemas.shop import CamelModel
 
-KycState = Literal["not_started", "pending", "verified", "rejected"]
+KycState = Literal["not_started", "pending", "verified", "failed"]
 
 
 class KycConfirm(CamelModel):

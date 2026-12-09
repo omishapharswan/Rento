@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from typing import Literal
 
 from app.schemas.shop import VehicleOut

@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
@@ -19,7 +19,9 @@ POPULARITY_STATUSES = ("confirmed", "completed")
 
 
 def _catalog(db: Session) -> dict[str, tuple[Vehicle, str, str]]:
-    rows = db.execute(select(Vehicle, Shop.name, Shop.city).join(Shop, Shop.id == Vehicle.shop_id)).all()
+    rows = db.execute(
+        select(Vehicle, Shop.name, Shop.city).join(Shop, Shop.id == Vehicle.shop_id).where(Shop.status == "approved")
+    ).all()
     return {str(v.id): (v, name, city) for v, name, city in rows}
 
 
@@ -55,6 +57,7 @@ def _to_out(rec: Recommendation, catalog: dict[str, tuple[Vehicle, str, str]]) -
         price_per_hour=float(v.price_per_hour) if v.price_per_hour is not None else None,
         condition=v.condition,
         is_available=v.is_available,
+        image_url=v.image_url,
         shop_id=v.shop_id,
         shop_name=shop_name,
         shop_city=shop_city,

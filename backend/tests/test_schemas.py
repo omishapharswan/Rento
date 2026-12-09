@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -116,16 +116,20 @@ def test_suspicious_booking_uses_stable_camel_alias():
     assert {"bookingId", "riskScore", "isSuspicious"} <= set(data)
 
 
-def test_seed_owner_email_passes_response_validation():
-    from seed_demo import OWNER_EMAIL
+@pytest.mark.parametrize("email_name", ["DEMO_RENTER", "DEMO_SHOP"])
+def test_seed_emails_pass_validation(email_name):
+    import seed_demo
 
+    email = getattr(seed_demo, email_name)
     user = UserOut(
         id=uuid.uuid4(),
-        full_name="Demo Owner",
-        email=OWNER_EMAIL,
+        full_name="Demo Account",
+        email=email,
         phone=None,
         role="owner",
+        role_chosen=True,
         is_active=True,
         created_at=START,
     )
-    assert user.email == OWNER_EMAIL
+    assert user.email == email
+    assert UserRegister(full_name="Demo", email=email, password=seed_demo.DEMO_PASSWORD).email == email

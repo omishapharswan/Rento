@@ -1,20 +1,25 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "rento-frontend",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
     "axios": "^1.21.1",
+    "framer-motion": "^15.0.2",
     "leaflet": "^1.9.4",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "react-leaflet": "^5.0.0"
+    "react-leaflet": "^5.0.0",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime
 from decimal import Decimal
 
@@ -7,7 +7,8 @@ from sqlalchemy.dialects.postgresql import ENUM, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
-from app.models.shop import Vehicle
+from app.models.shop import Shop, Vehicle
+from app.models.user import User
 
 booking_status_enum = ENUM(
     "pending", "confirmed", "rejected", "cancelled", "completed",
@@ -28,8 +29,11 @@ class Booking(Base):
     status: Mapped[str] = mapped_column(booking_status_enum, nullable=False, default="pending")
     cancellation_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     vehicle: Mapped[Vehicle] = relationship(lazy="selectin")
+    user: Mapped[User] = relationship(lazy="selectin")
+    shop: Mapped[Shop] = relationship(lazy="selectin")
 
     @property
     def vehicle_name(self) -> str:

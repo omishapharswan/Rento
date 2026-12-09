@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -37,8 +37,9 @@ def create_review(data: ReviewCreate, db: Session = Depends(get_db), user: User 
     if booking is None or booking.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Booking not found")
     end = booking.end_time if booking.end_time.tzinfo else booking.end_time.replace(tzinfo=timezone.utc)
-    if booking.status not in ("confirmed", "completed") or end > datetime.now(timezone.utc):
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You can review only after the rental has ended")
+    ended = booking.status == "confirmed" and end <= datetime.now(timezone.utc)
+    if booking.status != "completed" and not ended:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You can review only after the rental is completed")
 
     comment = data.comment.strip() if data.comment else None
     label, score = analyze_sentiment(comment or "")

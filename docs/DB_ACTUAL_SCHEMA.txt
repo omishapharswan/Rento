@@ -9,6 +9,7 @@ bookings.total_amount | numeric | nullable=NO | default=None
 bookings.status | booking_status | nullable=NO | default='pending'::booking_status
 bookings.cancellation_reason | text | nullable=YES | default=None
 bookings.created_at | timestamptz | nullable=NO | default=now()
+bookings.updated_at | timestamptz | nullable=NO | default=now()
 kyc_verifications.id | uuid | nullable=NO | default=gen_random_uuid()
 kyc_verifications.user_id | uuid | nullable=NO | default=None
 kyc_verifications.status | kyc_status | nullable=NO | default='not_started'::kyc_status
@@ -23,6 +24,8 @@ payments.razorpay_payment_id | varchar | nullable=YES | default=None
 payments.amount | numeric | nullable=NO | default=None
 payments.status | payment_status | nullable=NO | default='created'::payment_status
 payments.created_at | timestamptz | nullable=NO | default=now()
+payments.razorpay_signature | varchar | nullable=YES | default=None
+payments.currency | varchar | nullable=NO | default='INR'::character varying
 reviews.id | uuid | nullable=NO | default=gen_random_uuid()
 reviews.booking_id | uuid | nullable=NO | default=None
 reviews.user_id | uuid | nullable=NO | default=None
@@ -45,6 +48,11 @@ shops.is_verified | bool | nullable=NO | default=false
 shops.avg_rating | numeric | nullable=NO | default=0
 shops.review_count | int4 | nullable=NO | default=0
 shops.created_at | timestamptz | nullable=NO | default=now()
+shops.status | shop_status | nullable=NO | default='pending'::shop_status
+shops.owner_name | varchar | nullable=YES | default=None
+shops.kyc_id_last4 | varchar | nullable=YES | default=None
+shops.licence_number | varchar | nullable=YES | default=None
+shops.gst_number | varchar | nullable=YES | default=None
 users.id | uuid | nullable=NO | default=gen_random_uuid()
 users.full_name | varchar | nullable=NO | default=None
 users.email | varchar | nullable=NO | default=None
@@ -53,6 +61,7 @@ users.password_hash | text | nullable=NO | default=None
 users.role | user_role | nullable=NO | default='user'::user_role
 users.is_active | bool | nullable=NO | default=true
 users.created_at | timestamptz | nullable=NO | default=now()
+users.role_chosen | bool | nullable=NO | default=true
 vehicle_images.id | uuid | nullable=NO | default=gen_random_uuid()
 vehicle_images.vehicle_id | uuid | nullable=NO | default=None
 vehicle_images.image_url | text | nullable=NO | default=None
@@ -70,6 +79,8 @@ vehicles.condition | vehicle_condition | nullable=NO | default='good'::vehicle_c
 vehicles.is_available | bool | nullable=NO | default=true
 vehicles.specs | jsonb | nullable=NO | default='{}'::jsonb
 vehicles.created_at | timestamptz | nullable=NO | default=now()
+vehicles.image_url | text | nullable=YES | default=None
+vehicles.location | varchar | nullable=YES | default=None
 
 ENUMS
 aal_level: aal1
@@ -132,6 +143,9 @@ payment_status: created
 payment_status: paid
 payment_status: failed
 payment_status: refunded
+shop_status: pending
+shop_status: approved
+shop_status: suspended
 user_role: user
 user_role: owner
 user_role: admin
